@@ -1,6 +1,8 @@
 # SQLCountercase command line
 
-Install from the repository root with Python 3.11 or later:
+Use Python 3.11 or later. Follow the [quickstart](../README.md#find-and-replay-a-sql-regression)
+to install the published release wheel from GitHub. To install from a source
+checkout, run these commands from the repository root.
 
 ```sh
 python -m pip install .

@@ -11,13 +11,12 @@ and requires no account.
 
 ## Find and replay a SQL regression
 
-Use Python 3.11 or later:
+Use Python 3.11 or later. Install the [v0.1.0rc2 release wheel](https://github.com/MOULAYID/sqlcountercase/releases/tag/v0.1.0rc2), then download the demo schema into your working directory.
 
 ```sh
-git clone https://github.com/MOULAYID/sqlcountercase.git
-cd sqlcountercase
-python -m pip install .
-sqlcountercase compare --schema examples/count_null.schema.json --left "SELECT COUNT(*) FROM observations" --right "SELECT COUNT(value) FROM observations" --witness-out count-null.witness.json
+python -m pip install "https://github.com/MOULAYID/sqlcountercase/releases/download/v0.1.0rc2/sqlcountercase-0.1.0rc2-py3-none-any.whl#sha256=6128f1c650c94879edafaba4d16e4b713247ca3d0e3cb7685d604864f11fb521"
+curl -fsSLo count_null.schema.json https://raw.githubusercontent.com/MOULAYID/sqlcountercase/v0.1.0rc2/examples/count_null.schema.json
+sqlcountercase compare --schema count_null.schema.json --left "SELECT COUNT(*) FROM observations" --right "SELECT COUNT(value) FROM observations" --witness-out count-null.witness.json
 sqlcountercase replay count-null.witness.json
 ```
 
