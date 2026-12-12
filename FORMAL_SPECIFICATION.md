@@ -32,7 +32,7 @@ tested against a Cartesian enumeration and canonicalization.
 
 ## MVP SELECT and schema contract
 
-This contract specifies the future SQLite runner. QueryProof implements
+This contract specifies the future SQLite runner. SQLCountercase implements
 logical schema declarations, finite fixture generation, bag comparison,
 and SELECT admission and name binding.
 The tests exercise the proposed SQL semantics with fixed queries and fixtures.

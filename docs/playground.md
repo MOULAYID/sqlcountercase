@@ -1,11 +1,11 @@
 # Local browser playground
 
-Install QueryProof and start the same server used by the
+Install SQLCountercase and start the same server used by the
 [isolated API](api.md):
 
 ```powershell
 python -m pip install .
-queryproof serve --port 8765
+sqlcountercase serve --port 8765
 ```
 
 Open [the local playground](http://127.0.0.1:8765/) in a browser.

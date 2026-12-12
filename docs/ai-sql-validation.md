@@ -22,8 +22,8 @@ From the repository root in PowerShell:
 ```powershell
 python -m pip install .
 New-Item -ItemType Directory -Force dist | Out-Null
-queryproof validate-generated --schema examples/count_null.schema.json --baseline examples/ai_sql_validation/baseline.sql --candidate examples/ai_sql_validation/candidate.md --candidate-format fenced --max-fixtures 20 --timeout-seconds 2 --witness-out dist/generated-sql.witness.json
-queryproof replay dist/generated-sql.witness.json
+sqlcountercase validate-generated --schema examples/count_null.schema.json --baseline examples/ai_sql_validation/baseline.sql --candidate examples/ai_sql_validation/candidate.md --candidate-format fenced --max-fixtures 20 --timeout-seconds 2 --witness-out dist/generated-sql.witness.json
+sqlcountercase replay dist/generated-sql.witness.json
 ```
 
 The comparison exits 1 after two fixtures and writes a witness that
@@ -36,7 +36,7 @@ differently. Run the same check on the
 [revised candidate](../examples/ai_sql_validation/revised.sql):
 
 ```powershell
-queryproof validate-generated --schema examples/count_null.schema.json --baseline examples/ai_sql_validation/baseline.sql --candidate examples/ai_sql_validation/revised.sql --max-fixtures 20 --timeout-seconds 2
+sqlcountercase validate-generated --schema examples/count_null.schema.json --baseline examples/ai_sql_validation/baseline.sql --candidate examples/ai_sql_validation/revised.sql --max-fixtures 20 --timeout-seconds 2
 ```
 
 The revised candidate exits 0 after the finite fixture stream is

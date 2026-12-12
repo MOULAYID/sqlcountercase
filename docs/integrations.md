@@ -5,12 +5,12 @@
 Build and smoke-test the Linux image from the repository root:
 
 ```sh
-docker build --tag queryproof:local .
-python scripts/smoke_docker.py queryproof:local
+docker build --tag sqlcountercase:local .
+python scripts/smoke_docker.py sqlcountercase:local
 ```
 
-The image uses a digest-pinned Python base and installs the QueryProof
-wheel. The entry point is the same `queryproof` CLI, and it runs as
+The image uses a digest-pinned Python base and installs the SQLCountercase
+wheel. The entry point is the compatible `queryproof` CLI, and it runs as
 UID and GID 10001 by default. The image needs network access to build.
 Comparison and replay can run with networking disabled and a read-only
 container filesystem. [Docker build practices](https://docs.docker.com/build/building/best-practices/)
@@ -23,13 +23,13 @@ and GID so the container can create the witness in that directory.
 data_dir=$(mktemp -d)
 cp examples/count_null.schema.json "$data_dir/schema.json"
 docker run --rm --network none --read-only --user "$(id -u):$(id -g)" \
-  --mount "type=bind,source=$data_dir,target=/data" queryproof:local \
+  --mount "type=bind,source=$data_dir,target=/data" sqlcountercase:local \
   compare --schema /data/schema.json \
   --left 'SELECT COUNT(*) FROM observations' \
   --right 'SELECT COUNT(value) FROM observations' \
   --witness-out /data/count-null.witness.json
 docker run --rm --network none --read-only --user "$(id -u):$(id -g)" \
-  --mount "type=bind,source=$data_dir,target=/data,readonly" queryproof:local \
+  --mount "type=bind,source=$data_dir,target=/data,readonly" sqlcountercase:local \
   replay /data/count-null.witness.json
 ```
 
@@ -42,30 +42,53 @@ mount to stay read-only. [CLI exit statuses](cli.md#output-and-process-status)
 
 ## Use the reusable GitHub Action
 
-Check out the repository containing your schema and queries before invoking
-the action. The steps below work inside QueryProof's own workflows. For
-another repository, replace `uses: ./` with
-`uses: moulayID/queryproof@QUERYPROOF_COMMIT_SHA`, using the full SHA of
-a published commit containing `action.yml`. The action installs from
-that action checkout in a fresh Python 3.14 virtual environment.
-[Composite action documentation](https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action)
+Save this workflow as `.github/workflows/sql-regression.yml` in your
+repository. It creates a synthetic schema, finds the expected regression,
+and replays the witness. The action is pinned to a public commit.
 
 ```yaml
-- id: compare
-  uses: ./
-  with:
-    schema: examples/count_null.schema.json
-    left: SELECT COUNT(*) FROM observations
-    right: SELECT COUNT(value) FROM observations
-    witness-out: count-null.witness.json
-    fail-on-counterexample: 'false'
-- id: replay
-  if: steps.compare.outputs.verdict == 'COUNTEREXAMPLE_FOUND'
-  uses: ./
-  with:
-    operation: replay
-    witness: count-null.witness.json
+name: SQL regression example
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Create the example schema
+        run: |
+          cat > schema.json <<'JSON'
+          {"tables":[{"name":"observations","columns":[{"name":"value","type":"INTEGER","nullable":true}],"primary_key":null,"foreign_keys":[]}]}
+          JSON
+      - id: compare
+        uses: MOULAYID/sqlcountercase@f73523ee22ceb28a8fb89c41857ead50d45a0ac7
+        with:
+          schema: schema.json
+          left: SELECT COUNT(*) FROM observations
+          right: SELECT COUNT(value) FROM observations
+          witness-out: count-null.witness.json
+          fail-on-counterexample: 'false'
+      - name: Check that the demonstration found the regression
+        env:
+          VERDICT: ${{ steps.compare.outputs.verdict }}
+        run: test "$VERDICT" = COUNTEREXAMPLE_FOUND
+      - id: replay
+        uses: MOULAYID/sqlcountercase@f73523ee22ceb28a8fb89c41857ead50d45a0ac7
+        with:
+          operation: replay
+          witness: count-null.witness.json
 ```
+
+Replace the example schema and queries with yours. For a regression
+gate, omit `fail-on-counterexample: 'false'`. The example sets it so
+the workflow can continue to replay.
 
 Paths are relative to the workflow workspace unless absolute. The comparison
 requires `schema`, `left`, and `right`. Optional inputs are
@@ -79,4 +102,4 @@ Replay mismatches, limits, and other CLI errors still fail their steps.
 
 The integration CI job exercises both operations through the local action
 and tests the Docker image. The action passes input SQL as process arguments,
-and QueryProof applies its regular SQLite admission and execution limits.
+and SQLCountercase applies its regular SQLite admission and execution limits.

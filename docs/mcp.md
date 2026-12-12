@@ -1,4 +1,4 @@
-# Local QueryProof MCP server
+# Local SQLCountercase MCP server
 
 Install the optional MCP integration from the repository root:
 
@@ -6,7 +6,7 @@ Install the optional MCP integration from the repository root:
 python -m pip install ".[mcp]"
 ```
 
-Configure your MCP client to launch `queryproof mcp` over stdio.
+Configure your MCP client to launch `sqlcountercase mcp` over stdio.
 For clients that use an `mcpServers` mapping:
 
 ```json
@@ -21,11 +21,11 @@ For clients that use an `mcpServers` mapping:
 ```
 
 If the client uses a different PATH, set `command` to the absolute path
-of the installed QueryProof executable. You can also use your Python
+of the installed SQLCountercase executable. You can also use your Python
 executable with `["-m", "queryproof", "mcp"]` as its arguments. The
 client starts and stops the server. The MCP connection uses pipes and
 does not require the HTTP server.
-The [QueryProof VS Code extension](vscode.md) is a desktop client for
+The [SQLCountercase VS Code extension](vscode.md) is a desktop client for
 these tools.
 
 ## Compare SQL and replay witnesses

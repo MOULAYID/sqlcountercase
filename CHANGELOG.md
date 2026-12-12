@@ -31,7 +31,7 @@
   and independent SQLite replay of witnesses.
 
 - Measured corpus coverage, wall time, CPU time, and peak container
-  memory across QueryProof, ParSEval, and sqleq, with recorded trials and
+  memory across SQLCountercase, ParSEval, and sqleq, with recorded trials and
   offline validation tests.
 
 - Added pinned ParSEval and sqleq runs for the 16-case corpus, with

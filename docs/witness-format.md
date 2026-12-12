@@ -1,4 +1,4 @@
-# QueryProof witness format · version 1
+# SQLCountercase witness format · version 1
 
 A witness contains one concrete fixture and two different observations from
 the [MVP SQLite SELECT fragment](../FORMAL_SPECIFICATION.md). It can check a

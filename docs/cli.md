@@ -1,10 +1,10 @@
-# QueryProof command line
+# SQLCountercase command line
 
 Install from the repository root with Python 3.11 or later:
 
 ```sh
 python -m pip install .
-queryproof --help
+sqlcountercase --help
 ```
 
 `python -m queryproof` accepts the same arguments as the installed command.
@@ -14,7 +14,7 @@ shows how to test the installed command from a freshly built wheel.
 ## Compare two SELECTs
 
 ```sh
-queryproof compare --schema examples/count_null.schema.json --left "SELECT COUNT(*) FROM observations" --right "SELECT COUNT(value) FROM observations" --witness-out count-null.witness.json
+sqlcountercase compare --schema examples/count_null.schema.json --left "SELECT COUNT(*) FROM observations" --right "SELECT COUNT(value) FROM observations" --witness-out count-null.witness.json
 ```
 
 `--left` and `--right` take SQL text in the
@@ -49,14 +49,14 @@ outcome establishes SQL equivalence.
 
 ## Compare a compiled dbt model
 
-`queryproof dbt-compare` reads one compiled SQL model from baseline and
+`sqlcountercase dbt-compare` reads one compiled SQL model from baseline and
 candidate dbt v12 manifests and applies the same budget flags, witness
 format, and exit codes as `compare`. See the [dbt guide](dbt.md) for a
 runnable compilation example and CI usage.
 
 ## Validate generated SQL
 
-`queryproof validate-generated` reads a reviewed baseline SQL file and
+`sqlcountercase validate-generated` reads a reviewed baseline SQL file and
 a generated candidate artifact. It automatically confirms any witness
 in a second worker before returning or exporting it. See the
 [generated SQL workflow](ai-sql-validation.md) for artifact formats,
@@ -65,7 +65,7 @@ worker limits, and exit statuses.
 ## Replay a witness
 
 ```sh
-queryproof replay count-null.witness.json
+sqlcountercase replay count-null.witness.json
 ```
 
 Replay reads a version 1 witness of up to 8 MiB and runs both admitted
@@ -76,9 +76,9 @@ arity and row bag. An observation mismatch reports the affected sides.
 
 ## Output and process status
 
-Use `queryproof serve --port 8765` for the [browser playground](playground.md)
+Use `sqlcountercase serve --port 8765` for the [browser playground](playground.md)
 and [loopback API](api.md).
-Use `queryproof mcp` for the [local stdio MCP server](mcp.md).
+Use `sqlcountercase mcp` for the [local stdio MCP server](mcp.md).
 
 Accepted invocations print one JSON object to stdout. The `compare`
 result includes `verdict` and `fixtures_checked` for searches, plus a

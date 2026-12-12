@@ -1,4 +1,4 @@
-# QueryProof for VS Code
+# SQLCountercase for VS Code
 
 The desktop extension uses the [local MCP server](mcp.md) to compare
 two SELECTs over bounded synthetic fixtures and to replay witnesses.
@@ -6,7 +6,7 @@ It launches the server over stdio when you run a comparison or replay.
 
 ## Build and install locally
 
-From the QueryProof repository root, with desktop VS Code 1.100 or
+From the SQLCountercase repository root, with desktop VS Code 1.100 or
 later, Python 3.11 or later, and Node.js 22 or later:
 
 ```powershell
@@ -18,25 +18,25 @@ npm --prefix integrations/vscode run package -- --out $vsix
 code --install-extension $vsix
 ```
 
-In VS Code User Settings, set **QueryProof: Executable** to the absolute
-path to the local QueryProof executable if it is outside VS Code's PATH.
+In VS Code User Settings, set **SQLCountercase: Executable** to the absolute
+path to the local SQLCountercase executable if it is outside VS Code's PATH.
 On Windows, select `queryproof.exe` from the Python environment.
 Open a trusted local workspace before running the commands.
 
 ## Compare SQL and replay a witness
 
 1. Open a baseline SQL file. Select a single SELECT or leave the
-   selection empty to use the whole editor. Run **QueryProof: Capture
+   selection empty to use the whole editor. Run **SQLCountercase: Capture
    Baseline SQL** from the Command Palette.
-2. Open or select the candidate SQL and run **QueryProof: Compare SQL**.
+2. Open or select the candidate SQL and run **SQLCountercase: Compare SQL**.
    Pick a saved fixture schema such as `examples/count_null.schema.json`.
    To try the NULL example, use `SELECT COUNT(*) FROM observations`
    as the baseline and `SELECT COUNT(value) FROM observations` as the
    candidate.
-3. Inspect the QueryProof Output channel. When the search finds a
+3. Inspect the SQLCountercase Output channel. When the search finds a
    counterexample, the extension opens its witness in an untitled JSON
    editor. Save the document if you want to keep it.
-4. With the witness JSON document active, run **QueryProof: Replay
+4. With the witness JSON document active, run **SQLCountercase: Replay
    Witness**. The report confirms both observations or describes the
    mismatch. Replay requires the SQLite version recorded in the witness.
 
@@ -67,7 +67,7 @@ apply. The extension is disabled in Restricted Mode.
 ## Verify the extension
 
 Run the Node tests and the VS Code test host from the repository root.
-Use absolute paths to the installed QueryProof and VS Code executables:
+Use absolute paths to the installed SQLCountercase and VS Code executables:
 
 ```powershell
 $env:QUERYPROOF_TEST_EXECUTABLE = (Get-Command queryproof).Source

@@ -41,12 +41,12 @@ and [security reporting procedure](SECURITY.md).
 
 ## Dependency checks
 
-The CI dependency job builds QueryProof in a fresh environment with the
+The CI dependency job builds SQLCountercase in a fresh environment with the
 declared build requirements, installs the wheel in a separate runtime
 environment, and installs the test extra in the build environment.
 It runs `pip check` and audits the exact resolved package versions in
 both environments using the PyPI advisory service. Findings and scan
-failures fail the job. The locally built QueryProof package is omitted
+failures fail the job. The locally built SQLCountercase package is omitted
 from the advisory lookup. [pip-audit documentation](https://github.com/pypa/pip-audit/tree/v2.10.1)
 
 To run the checks locally in PowerShell:

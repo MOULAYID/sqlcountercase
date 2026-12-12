@@ -1,10 +1,10 @@
 # Isolated comparison and replay API
 
-Install QueryProof and start the local HTTP server:
+Install SQLCountercase and start the local HTTP server:
 
 ```powershell
 python -m pip install .
-queryproof serve --port 8765
+sqlcountercase serve --port 8765
 ```
 
 The server listens on IPv4 loopback only. Port `0` selects a free port
