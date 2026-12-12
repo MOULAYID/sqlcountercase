@@ -1,0 +1,5 @@
+name: regression
+version: '1.0.0'
+config-version: 2
+profile: queryproof_example
+model-paths: [models]

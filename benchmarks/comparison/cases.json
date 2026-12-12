@@ -1,0 +1,61 @@
+{
+  "schema": "CREATE TABLE observations (id INTEGER NOT NULL PRIMARY KEY, value INTEGER)",
+  "cases": [
+    {
+      "id": "count-null",
+      "expected": "inequivalent",
+      "left": "SELECT COUNT(*) FROM observations",
+      "right": "SELECT COUNT(value) FROM observations",
+      "fixture": [null],
+      "reason": "COUNT(value) skips NULL while COUNT(*) counts its row."
+    },
+    {
+      "id": "inclusive-bound",
+      "expected": "inequivalent",
+      "left": "SELECT value FROM observations WHERE value > 0",
+      "right": "SELECT value FROM observations WHERE value >= 0",
+      "fixture": [0],
+      "reason": "Only the inclusive comparison retains zero."
+    },
+    {
+      "id": "distinct-duplicates",
+      "expected": "inequivalent",
+      "left": "SELECT value FROM observations",
+      "right": "SELECT DISTINCT value FROM observations",
+      "fixture": [1, 1],
+      "reason": "DISTINCT collapses duplicate projected values."
+    },
+    {
+      "id": "null-negation",
+      "expected": "inequivalent",
+      "left": "SELECT value FROM observations WHERE NOT (value = 0)",
+      "right": "SELECT value FROM observations WHERE value IS NULL OR value <> 0",
+      "fixture": [null],
+      "reason": "NOT UNKNOWN remains UNKNOWN, while the explicit IS NULL passes."
+    },
+    {
+      "id": "empty-aggregate",
+      "expected": "inequivalent",
+      "left": "SELECT COUNT(*) FROM observations",
+      "right": "SELECT COUNT(*) FROM observations HAVING COUNT(*) > 0",
+      "fixture": [],
+      "reason": "The ungrouped empty aggregate returns zero; HAVING removes that row."
+    },
+    {
+      "id": "count-nonnull-control",
+      "expected": "equivalent",
+      "left": "SELECT COUNT(*) FROM observations WHERE value IS NOT NULL",
+      "right": "SELECT COUNT(value) FROM observations",
+      "fixture": [null, 1, 1],
+      "reason": "Both queries count exactly the rows with a non-NULL value."
+    },
+    {
+      "id": "reversed-predicate-control",
+      "expected": "equivalent",
+      "left": "SELECT value FROM observations WHERE value < 0",
+      "right": "SELECT value FROM observations WHERE 0 > value",
+      "fixture": [null, -1, 0, 1],
+      "reason": "Reversing operands and the ordered comparison preserves truth, including UNKNOWN."
+    }
+  ]
+}

@@ -1,0 +1,1250 @@
+{
+  "format": "queryproof.benchmark-oracles",
+  "version": "1",
+  "corpus_version": "2",
+  "corpus_sha256": "234990329375abce549881971374583dd25160ca48984c3be946c27e9764894b",
+  "engine_versions": {
+    "sqlite": "3.50.4",
+    "duckdb": "1.4.3"
+  },
+  "cases": {
+    "count-nonnull-filter": {
+      "label": "equivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "de-morgan-three-valued": {
+      "label": "equivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "reversed-signed-comparison": {
+      "label": "equivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "9223372036854775807"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "9223372036854775807"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "9223372036854775807"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "9223372036854775807"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "distinct-on-primary-key": {
+      "label": "equivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "foreign-key-join-with-null-guard": {
+      "label": "equivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "10"
+              ],
+              [
+                "11"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "10"
+              ],
+              [
+                "11"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "10"
+              ],
+              [
+                "11"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "10"
+              ],
+              [
+                "11"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "null-rejecting-left-join": {
+      "label": "equivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "11"
+              ],
+              [
+                "1",
+                "10"
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "inner-join-commutation": {
+      "label": "equivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ],
+              [
+                "9",
+                "1"
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "is-null-partition": {
+      "label": "equivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                null,
+                null
+              ],
+              [
+                "2",
+                null
+              ],
+              [
+                "2",
+                null
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                null,
+                null
+              ],
+              [
+                "2",
+                null
+              ],
+              [
+                "2",
+                null
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                null,
+                null
+              ],
+              [
+                "2",
+                null
+              ],
+              [
+                "2",
+                null
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "INTEGER"
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                null,
+                null
+              ],
+              [
+                "2",
+                null
+              ],
+              [
+                "2",
+                null
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "INTEGER"
+            ]
+          }
+        },
+        "observed_label": "equivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "count-star-vs-nullable-column": {
+      "label": "inequivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "0"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "0"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "distinct-collapses-null-duplicates": {
+      "label": "inequivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "not-equal-with-explicit-null": {
+      "label": "inequivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                null
+              ],
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                null
+              ],
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "empty-result-arity": {
+      "label": "inequivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [],
+            "column_types": [
+              "BIGINT",
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "foreign-key-join-without-null-guard": {
+      "label": "inequivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "10"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "10"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "left-join-keeps-unmatched-parent": {
+      "label": "inequivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ],
+              [
+                "2",
+                null
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ],
+              [
+                "2",
+                null
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "10"
+              ],
+              [
+                "1",
+                "11"
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "non-key-join-fanout": {
+      "label": "inequivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "7"
+              ],
+              [
+                "7"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "7"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "7"
+              ],
+              [
+                "7"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "7"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "positional-column-swap": {
+      "label": "inequivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "-9223372036854775808",
+                "9223372036854775807"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "9223372036854775807",
+                "-9223372036854775808"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "-9223372036854775808",
+                "9223372036854775807"
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "9223372036854775807",
+                "-9223372036854775808"
+              ]
+            ],
+            "column_types": [
+              "BIGINT",
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    },
+    "positive-value-excludes-seven": {
+      "label": "inequivalent",
+      "sqlite": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "7"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "duckdb": {
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "7"
+              ]
+            ],
+            "column_types": [
+              "BIGINT"
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              "BIGINT"
+            ]
+          }
+        },
+        "observed_label": "inequivalent",
+        "matches_hand_label": true,
+        "matches_expected": true
+      },
+      "same_observations": true
+    }
+  }
+}

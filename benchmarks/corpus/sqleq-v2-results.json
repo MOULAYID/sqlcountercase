@@ -1,0 +1,717 @@
+{
+  "format": "queryproof.benchmark-competitor",
+  "version": "1",
+  "corpus_version": "2",
+  "corpus_sha256": "234990329375abce549881971374583dd25160ca48984c3be946c27e9764894b",
+  "tool": "sqleq",
+  "environment": {
+    "python": "3.14.0",
+    "sqlite": "3.50.4",
+    "image": "queryproof-sqleq:a457a973a568",
+    "image_id": "sha256:c2a39bf97d95cc1459ddf3d25953dd09f3a991ec6b3d134330160c3fa38e059c",
+    "source_revision": "a457a973a568cd66be79f3583ac32b526c32e774",
+    "search": {
+      "engine": "postgres",
+      "seed": 0,
+      "trials": 120,
+      "rows": 5,
+      "client_timeout_seconds": 90
+    }
+  },
+  "cases": {
+    "count-nonnull-filter": {
+      "verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "stdout": "NO-COUNTEREXAMPLE\nengine: postgres 17.11\n",
+      "stderr": ""
+    },
+    "de-morgan-three-valued": {
+      "verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "stdout": "NO-COUNTEREXAMPLE\nengine: postgres 17.11\n",
+      "stderr": ""
+    },
+    "reversed-signed-comparison": {
+      "verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "stdout": "NO-COUNTEREXAMPLE\nengine: postgres 17.11\n",
+      "stderr": ""
+    },
+    "distinct-on-primary-key": {
+      "verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "stdout": "NO-COUNTEREXAMPLE\nengine: postgres 17.11\n",
+      "stderr": ""
+    },
+    "foreign-key-join-with-null-guard": {
+      "verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "stdout": "NO-COUNTEREXAMPLE\nengine: postgres 17.11\n",
+      "stderr": ""
+    },
+    "null-rejecting-left-join": {
+      "verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "stdout": "NO-COUNTEREXAMPLE\nengine: postgres 17.11\n",
+      "stderr": ""
+    },
+    "inner-join-commutation": {
+      "verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "stdout": "NO-COUNTEREXAMPLE\nengine: postgres 17.11\n",
+      "stderr": ""
+    },
+    "is-null-partition": {
+      "verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "stdout": "NO-COUNTEREXAMPLE\nengine: postgres 17.11\n",
+      "stderr": ""
+    },
+    "count-star-vs-nullable-column": {
+      "verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "stdout": "NOT-EQUIVALENT\ncounterexample: items=[('1','0'); ('2',NULL); (NULL,'2'); ('1','2'); (NULL,NULL)]\nengine: postgres 17.11\n",
+      "stderr": "",
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              null
+            ],
+            [
+              null,
+              "2"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "5"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true
+      }
+    },
+    "distinct-collapses-null-duplicates": {
+      "verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "stdout": "NOT-EQUIVALENT\ncounterexample: items=[('1','0'); ('2',NULL); (NULL,'2'); ('1','2'); (NULL,NULL)]\nengine: postgres 17.11\n",
+      "stderr": "",
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              null
+            ],
+            [
+              null,
+              "2"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ],
+              [
+                null
+              ],
+              [
+                "1"
+              ],
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ],
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true
+      }
+    },
+    "not-equal-with-explicit-null": {
+      "verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "stdout": "NOT-EQUIVALENT\ncounterexample: items=[('1','0'); ('2',NULL); (NULL,'2'); ('1','2'); (NULL,NULL)]\nengine: postgres 17.11\n",
+      "stderr": "",
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              null
+            ],
+            [
+              null,
+              "2"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ],
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ],
+              [
+                null
+              ],
+              [
+                "1"
+              ],
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true
+      }
+    },
+    "empty-result-arity": {
+      "verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "stdout": "NOT-EQUIVALENT\ncounterexample: items=[('1','0'); ('2',NULL); (NULL,'2'); ('1','2'); (NULL,NULL)]\nengine: postgres 17.11\n",
+      "stderr": "",
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              null
+            ],
+            [
+              null,
+              "2"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ],
+              [
+                null
+              ],
+              [
+                "1"
+              ],
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "2",
+                null
+              ],
+              [
+                null,
+                "2"
+              ],
+              [
+                "1",
+                "2"
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "diverges": true
+      }
+    },
+    "foreign-key-join-without-null-guard": {
+      "verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "stdout": "NOT-EQUIVALENT\ncounterexample: children=[('2',NULL)]  parents=[('1','2'); ('0',NULL)]\nengine: postgres 17.11\n",
+      "stderr": "",
+      "sqlite_replay": {
+        "fixture": {
+          "parents": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "0",
+              null
+            ]
+          ],
+          "children": [
+            [
+              "2",
+              null
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true
+      }
+    },
+    "left-join-keeps-unmatched-parent": {
+      "verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "stdout": "NOT-EQUIVALENT\ncounterexample: children=[('2',NULL)]  parents=[('1','2'); ('0',NULL)]\nengine: postgres 17.11\n",
+      "stderr": "",
+      "sqlite_replay": {
+        "fixture": {
+          "parents": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "0",
+              null
+            ]
+          ],
+          "children": [
+            [
+              "2",
+              null
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "0",
+                null
+              ],
+              [
+                "1",
+                null
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "diverges": true
+      }
+    },
+    "non-key-join-fanout": {
+      "verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "stdout": "NOT-EQUIVALENT\ncounterexample: lhs=[('1','0'); ('2',NULL); (NULL,'2'); ('1','2'); (NULL,NULL)]  rhs=[('0'); ('1'); ('0'); ('0'); ('2')]\nengine: postgres 17.11\n",
+      "stderr": "",
+      "sqlite_replay": {
+        "fixture": {
+          "lhs": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              null
+            ],
+            [
+              null,
+              "2"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          "rhs": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "2"
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                null
+              ],
+              [
+                "2"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                null
+              ],
+              [
+                "2"
+              ],
+              [
+                "2"
+              ],
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true
+      }
+    },
+    "positional-column-swap": {
+      "verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "stdout": "NOT-EQUIVALENT\ncounterexample: items=[('1','0'); ('2',NULL); (NULL,'2'); ('1','2'); (NULL,NULL)]\nengine: postgres 17.11\n",
+      "stderr": "",
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              null
+            ],
+            [
+              null,
+              "2"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "2",
+                null
+              ],
+              [
+                null,
+                "2"
+              ],
+              [
+                "1",
+                "2"
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                null,
+                "2"
+              ],
+              [
+                "2",
+                null
+              ],
+              [
+                "2",
+                "1"
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "diverges": true
+      }
+    },
+    "positive-value-excludes-seven": {
+      "verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "stdout": "NOT-EQUIVALENT\ncounterexample: items=[('7','1'); ('0','2'); ('8','0'); (NULL,NULL); ('6','2')]\nengine: postgres 17.11\n",
+      "stderr": "",
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "7",
+              "1"
+            ],
+            [
+              "0",
+              "2"
+            ],
+            [
+              "8",
+              "0"
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              "6",
+              "2"
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "7"
+              ],
+              [
+                "8"
+              ],
+              [
+                "6"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "8"
+              ],
+              [
+                "6"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true
+      }
+    }
+  }
+}

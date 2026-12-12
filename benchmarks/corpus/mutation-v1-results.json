@@ -1,0 +1,893 @@
+{
+  "format": "queryproof.benchmark-mutations",
+  "version": "1",
+  "corpus_sha256": "1e31420739f6f7e878bd0a738c3e3bf8e6780ccb3402a297be44ea742ae9912b",
+  "sqlite_version": "3.50.4",
+  "generation": {
+    "integer_domain": [
+      -1,
+      0,
+      1
+    ],
+    "max_generated_rows_per_table": 1,
+    "max_fixtures": 256,
+    "timeout_seconds": 30
+  },
+  "fixture_counts": {
+    "values": {
+      "authored": 9,
+      "augmented": 26
+    },
+    "keys": {
+      "authored": 4,
+      "augmented": 98
+    },
+    "bags": {
+      "authored": 2,
+      "augmented": 91
+    }
+  },
+  "summary": {
+    "equivalent_controls": [
+      "distinct-on-primary-key/drop-distinct-key",
+      "is-null-partition/drop-exhaustive-filter"
+    ],
+    "unclassified_survivors": [],
+    "authored": {
+      "detected": 11,
+      "confirmed_inequivalent": 13,
+      "detection_rate": 0.8461538461538461,
+      "survivors": [
+        "reversed-signed-comparison/guard-negative-marker",
+        "reversed-signed-comparison/exclude-seven"
+      ]
+    },
+    "augmented": {
+      "detected": 12,
+      "confirmed_inequivalent": 13,
+      "detection_rate": 0.9230769230769231,
+      "survivors": [
+        "reversed-signed-comparison/exclude-seven"
+      ]
+    }
+  },
+  "mutations": [
+    {
+      "id": "count-nonnull-filter/count-star",
+      "seed": "count-nonnull-filter",
+      "operator": "count-star",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT COUNT(value) FROM items"
+        },
+        "right": {
+          "sql": "SELECT COUNT(*) FROM items"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "count-nonnull-filter/count-other-column",
+      "seed": "count-nonnull-filter",
+      "operator": "count-other-column",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT COUNT(value) FROM items"
+        },
+        "right": {
+          "sql": "SELECT COUNT(marker) FROM items"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 2,
+        "witness_fixture": {
+          "items": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              null,
+              "1"
+            ],
+            [
+              "-1",
+              null
+            ],
+            [
+              "0",
+              "2"
+            ],
+            [
+              "2",
+              "0"
+            ],
+            [
+              null,
+              "0"
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 2,
+        "witness_fixture": {
+          "items": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              null,
+              "1"
+            ],
+            [
+              "-1",
+              null
+            ],
+            [
+              "0",
+              "2"
+            ],
+            [
+              "2",
+              "0"
+            ],
+            [
+              null,
+              "0"
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "de-morgan-three-valued/boolean-connector",
+      "seed": "de-morgan-three-valued",
+      "operator": "boolean-connector",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT value FROM items WHERE NOT (value = 0 OR marker = 0)"
+        },
+        "right": {
+          "sql": "SELECT value FROM items WHERE NOT (value = 0 AND marker = 0)"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "de-morgan-three-valued/remove-negation",
+      "seed": "de-morgan-three-valued",
+      "operator": "remove-negation",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT value FROM items WHERE NOT (value = 0 OR marker = 0)"
+        },
+        "right": {
+          "sql": "SELECT value FROM items WHERE (value = 0 OR marker = 0)"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "reversed-signed-comparison/include-boundary",
+      "seed": "reversed-signed-comparison",
+      "operator": "include-boundary",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT value FROM items WHERE 0 < value"
+        },
+        "right": {
+          "sql": "SELECT value FROM items WHERE 0 <= value"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 2,
+        "witness_fixture": {
+          "items": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              null,
+              "1"
+            ],
+            [
+              "-1",
+              null
+            ],
+            [
+              "0",
+              "2"
+            ],
+            [
+              "2",
+              "0"
+            ],
+            [
+              null,
+              "0"
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 2,
+        "witness_fixture": {
+          "items": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              null,
+              "1"
+            ],
+            [
+              "-1",
+              null
+            ],
+            [
+              "0",
+              "2"
+            ],
+            [
+              "2",
+              "0"
+            ],
+            [
+              null,
+              "0"
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "reversed-signed-comparison/guard-negative-marker",
+      "seed": "reversed-signed-comparison",
+      "operator": "guard-negative-marker",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT value FROM items WHERE 0 < value"
+        },
+        "right": {
+          "sql": "SELECT value FROM items WHERE 0 < value AND (marker IS NULL OR marker >= 0)"
+        }
+      },
+      "authored": {
+        "verdict": "NO_COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 9
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 24,
+        "witness_fixture": {
+          "items": [
+            [
+              "1",
+              "-1"
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "reversed-signed-comparison/exclude-seven",
+      "seed": "reversed-signed-comparison",
+      "operator": "exclude-seven",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT value FROM items WHERE 0 < value"
+        },
+        "right": {
+          "sql": "SELECT value FROM items WHERE 0 < value AND value <> 7"
+        }
+      },
+      "authored": {
+        "verdict": "NO_COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 9
+      },
+      "augmented": {
+        "verdict": "NO_COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 26
+      },
+      "classification": "inequivalent",
+      "audit_witness_fixture": {
+        "items": [
+          [
+            "7",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "id": "distinct-on-primary-key/drop-distinct-key",
+      "seed": "distinct-on-primary-key",
+      "operator": "drop-distinct-key",
+      "schema": "keys",
+      "queries": {
+        "left": {
+          "sql": "SELECT DISTINCT id FROM parents"
+        },
+        "right": {
+          "sql": "SELECT id FROM parents"
+        }
+      },
+      "authored": {
+        "verdict": "NO_COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 4
+      },
+      "augmented": {
+        "verdict": "NO_COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 98
+      },
+      "classification": "equivalent_control",
+      "rationale": "The projected primary key is unique and non-NULL."
+    },
+    {
+      "id": "foreign-key-join-with-null-guard/outer-join",
+      "seed": "foreign-key-join-with-null-guard",
+      "operator": "outer-join",
+      "schema": "keys",
+      "queries": {
+        "left": {
+          "sql": "SELECT c.id FROM children AS c JOIN parents AS p ON c.parent_id = p.id"
+        },
+        "right": {
+          "sql": "SELECT c.id FROM children AS c LEFT JOIN parents AS p ON c.parent_id = p.id"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 2,
+        "witness_fixture": {
+          "parents": [
+            [
+              "1",
+              null
+            ],
+            [
+              "2",
+              "5"
+            ]
+          ],
+          "children": [
+            [
+              "10",
+              "1"
+            ],
+            [
+              "11",
+              "1"
+            ],
+            [
+              "12",
+              null
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 2,
+        "witness_fixture": {
+          "parents": [
+            [
+              "1",
+              null
+            ],
+            [
+              "2",
+              "5"
+            ]
+          ],
+          "children": [
+            [
+              "10",
+              "1"
+            ],
+            [
+              "11",
+              "1"
+            ],
+            [
+              "12",
+              null
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "null-rejecting-left-join/drop-null-guard",
+      "seed": "null-rejecting-left-join",
+      "operator": "drop-null-guard",
+      "schema": "keys",
+      "queries": {
+        "left": {
+          "sql": "SELECT p.id, c.id FROM parents AS p LEFT JOIN children AS c ON p.id = c.parent_id WHERE c.id IS NOT NULL"
+        },
+        "right": {
+          "sql": "SELECT p.id, c.id FROM parents AS p LEFT JOIN children AS c ON p.id = c.parent_id"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "parents": [
+            [
+              "1",
+              null
+            ],
+            [
+              "2",
+              null
+            ]
+          ],
+          "children": []
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "parents": [
+            [
+              "1",
+              null
+            ],
+            [
+              "2",
+              null
+            ]
+          ],
+          "children": []
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "inner-join-commutation/join-wrong-column",
+      "seed": "inner-join-commutation",
+      "operator": "join-wrong-column",
+      "schema": "bags",
+      "queries": {
+        "left": {
+          "sql": "SELECT a.value, b.k FROM lhs AS a JOIN rhs AS b ON a.k = b.k"
+        },
+        "right": {
+          "sql": "SELECT a.value, b.k FROM lhs AS a JOIN rhs AS b ON a.value = b.k"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "lhs": [
+            [
+              "1",
+              "9"
+            ],
+            [
+              "1",
+              "9"
+            ],
+            [
+              null,
+              "7"
+            ]
+          ],
+          "rhs": [
+            [
+              "1"
+            ],
+            [
+              "1"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "lhs": [
+            [
+              "1",
+              "9"
+            ],
+            [
+              "1",
+              "9"
+            ],
+            [
+              null,
+              "7"
+            ]
+          ],
+          "rhs": [
+            [
+              "1"
+            ],
+            [
+              "1"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "inner-join-commutation/add-distinct",
+      "seed": "inner-join-commutation",
+      "operator": "add-distinct",
+      "schema": "bags",
+      "queries": {
+        "left": {
+          "sql": "SELECT a.value, b.k FROM lhs AS a JOIN rhs AS b ON a.k = b.k"
+        },
+        "right": {
+          "sql": "SELECT DISTINCT a.value, b.k FROM lhs AS a JOIN rhs AS b ON a.k = b.k"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "lhs": [
+            [
+              "1",
+              "9"
+            ],
+            [
+              "1",
+              "9"
+            ],
+            [
+              null,
+              "7"
+            ]
+          ],
+          "rhs": [
+            [
+              "1"
+            ],
+            [
+              "1"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "lhs": [
+            [
+              "1",
+              "9"
+            ],
+            [
+              "1",
+              "9"
+            ],
+            [
+              null,
+              "7"
+            ]
+          ],
+          "rhs": [
+            [
+              "1"
+            ],
+            [
+              "1"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "is-null-partition/drop-null-branch",
+      "seed": "is-null-partition",
+      "operator": "drop-null-branch",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT value, NULL FROM items WHERE value IS NULL OR value IS NOT NULL"
+        },
+        "right": {
+          "sql": "SELECT value, NULL FROM items WHERE value IS NOT NULL"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "is-null-partition/replace-null-projection",
+      "seed": "is-null-partition",
+      "operator": "replace-null-projection",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT value, NULL FROM items WHERE value IS NULL OR value IS NOT NULL"
+        },
+        "right": {
+          "sql": "SELECT value, 0 FROM items WHERE value IS NULL OR value IS NOT NULL"
+        }
+      },
+      "authored": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "augmented": {
+        "verdict": "COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 1,
+        "witness_fixture": {
+          "items": [
+            [
+              null,
+              "0"
+            ],
+            [
+              "1",
+              null
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      },
+      "classification": "inequivalent"
+    },
+    {
+      "id": "is-null-partition/drop-exhaustive-filter",
+      "seed": "is-null-partition",
+      "operator": "drop-exhaustive-filter",
+      "schema": "values",
+      "queries": {
+        "left": {
+          "sql": "SELECT value, NULL FROM items WHERE value IS NULL OR value IS NOT NULL"
+        },
+        "right": {
+          "sql": "SELECT value, NULL FROM items"
+        }
+      },
+      "authored": {
+        "verdict": "NO_COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 9
+      },
+      "augmented": {
+        "verdict": "NO_COUNTEREXAMPLE_FOUND",
+        "fixtures_checked": 26
+      },
+      "classification": "equivalent_control",
+      "rationale": "IS NULL and IS NOT NULL partition all rows."
+    }
+  ]
+}

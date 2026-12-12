@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+        python: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test dependencies
+        run: python -m pip install ".[test]"
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Build wheel
+        run: python -m pip wheel --no-deps --wheel-dir dist/ci .
+      - name: Verify clean wheel install and CLI
+        run: python scripts/smoke_install.py dist/ci
+
+  integrations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: compare
+        uses: ./
+        with:
+          schema: examples/count_null.schema.json
+          left: SELECT COUNT(*) FROM observations
+          right: SELECT COUNT(value) FROM observations
+          witness-out: d23-ci.witness.json
+          fail-on-counterexample: 'false'
+      - id: replay
+        uses: ./
+        with:
+          operation: replay
+          witness: d23-ci.witness.json
+      - name: Verify action outputs
+        env:
+          COMPARE_VERDICT: ${{ steps.compare.outputs.verdict }}
+          COMPARE_EXIT: ${{ steps.compare.outputs.exit-code }}
+          REPLAY_VERDICT: ${{ steps.replay.outputs.verdict }}
+          REPLAY_EXIT: ${{ steps.replay.outputs.exit-code }}
+        run: |
+          test "$COMPARE_VERDICT" = COUNTEREXAMPLE_FOUND
+          test "$COMPARE_EXIT" = 1
+          test "$REPLAY_VERDICT" = CONFIRMED
+          test "$REPLAY_EXIT" = 0
+      - name: Verify Docker comparison and replay
+        run: |
+          docker build --tag queryproof:ci .
+          python scripts/smoke_docker.py queryproof:ci
+
+  postgres-integration:
+    name: Live PostgreSQL integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17.11-bookworm@sha256:665dc7b37ac52a17e298511414c21d23ffa4e6a6ef6225b3e5d59c7afb35e994
+        env:
+          POSTGRES_USER: queryproof_ci
+          POSTGRES_PASSWORD: queryproof_ci_disposable
+          POSTGRES_DB: queryproof_ci
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U queryproof_ci -d queryproof_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Install PostgreSQL integration dependencies
+        run: python -m pip install ".[test,postgres]"
+      - name: Run PostgreSQL tests and reject skips
+        env:
+          QUERYPROOF_POSTGRES_DSN: postgresql://queryproof_ci:queryproof_ci_disposable@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/queryproof_ci
+        run: |
+          python -m pytest -q tests/test_postgres_adapter.py --junitxml=postgres-tests.xml
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          cases = ET.parse("postgres-tests.xml").findall(".//testcase")
+          if not cases or any(case.find("skipped") is not None for case in cases):
+              raise SystemExit("The PostgreSQL suite must run without skips.")
+          print(f"Verified {len(cases)} PostgreSQL adapter cases with no skips.")
+          PY
+
+  dependencies:
+    name: Python dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Install advisory scanner
+        run: python -m pip install pip-audit==2.10.1
+      - name: Check resolved dependencies
+        run: python scripts/check_dependencies.py

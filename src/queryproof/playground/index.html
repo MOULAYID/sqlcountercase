@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueryProof Playground</title>
+  <link rel="stylesheet" href="/playground.css">
+  <script defer src="/playground.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">⇄</span>QueryProof</div>
+      <div class="tabs" role="tablist" aria-label="Playground">
+        <button id="compare-tab" type="button" role="tab" aria-selected="true" aria-controls="compare-panel">Compare</button>
+        <button id="replay-tab" type="button" role="tab" aria-selected="false" aria-controls="replay-panel" tabindex="-1">Replay</button>
+      </div>
+      <span class="local"><span aria-hidden="true"></span>Local playground</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="compare-panel" role="tabpanel" aria-labelledby="compare-tab">
+      <div class="page-heading">
+        <div>
+          <h1>Compare SQL queries</h1>
+          <p>Search synthetic fixtures for a difference between two SELECTs.</p>
+        </div>
+        <div class="actions">
+          <button id="load-example" class="button secondary" type="button">Load NULL example</button>
+          <button id="run-compare" class="button primary" type="submit" form="compare-form">Run comparison</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <form id="compare-form" class="input-grid">
+          <section class="card query-card" aria-labelledby="queries-title">
+            <div class="card-heading"><h2 id="queries-title">SQL queries</h2></div>
+            <div class="query-grid">
+              <div class="query">
+                <label for="left-sql"><span class="query-marker baseline" aria-hidden="true"></span>Baseline</label>
+                <textarea id="left-sql" rows="6" required spellcheck="false" autocapitalize="off"></textarea>
+              </div>
+              <div class="query">
+                <label for="right-sql"><span class="query-marker candidate" aria-hidden="true"></span>Candidate</label>
+                <textarea id="right-sql" rows="6" required spellcheck="false" autocapitalize="off"></textarea>
+              </div>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="schema-label">
+            <div class="card-heading"><h2><label id="schema-label" for="schema-json">Fixture schema</label></h2></div>
+            <div class="card-body">
+              <textarea id="schema-json" class="schema-editor" rows="12" required spellcheck="false" autocapitalize="off"></textarea>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="limits-title">
+            <div class="card-heading"><h2 id="limits-title">Search limits</h2></div>
+            <div class="card-body limits">
+              <label for="max-fixtures">Maximum fixtures
+                <input id="max-fixtures" type="number" min="0" max="1000" required>
+              </label>
+              <label for="timeout">Timeout (seconds)
+                <input id="timeout" type="number" min="0" max="3" step="any" required>
+              </label>
+              <label for="max-rows">Rows per table
+                <input id="max-rows" type="number" min="0" max="8" required>
+              </label>
+              <label for="integer-domain">Integer domain
+                <input id="integer-domain" type="text" required spellcheck="false" aria-describedby="domain-hint">
+              </label>
+              <p id="domain-hint">Separate signed 64-bit integers with commas. Nullable columns also get NULL.</p>
+            </div>
+          </section>
+        </form>
+
+        <section class="card result-card" aria-labelledby="compare-result-title">
+          <div class="card-heading"><h2 id="compare-result-title">Comparison result</h2></div>
+          <div id="compare-status" class="status" role="status">
+            <strong>No comparison yet</strong>
+            <p>Run a comparison to see the verdict and any witness.</p>
+          </div>
+          <div id="compare-details" class="result-details" hidden>
+            <dl class="facts">
+              <div><dt>Fixtures checked</dt><dd id="fixtures-checked"></dd></div>
+              <div id="engine-fact" hidden><dt>SQLite version</dt><dd id="engine-version"></dd></div>
+            </dl>
+            <div id="witness-summary" hidden>
+              <div class="result-section"><h3>Witness fixture</h3><pre id="witness-fixture"></pre></div>
+              <div class="observation-grid">
+                <div><h3>Baseline rows</h3><pre id="baseline-rows"></pre></div>
+                <div><h3>Candidate rows</h3><pre id="candidate-rows"></pre></div>
+              </div>
+              <div class="witness-actions">
+                <button id="download-witness" class="button secondary" type="button">Download witness</button>
+                <button id="use-witness" class="button secondary" type="button">Replay this witness</button>
+              </div>
+            </div>
+            <details><summary>Response JSON</summary><pre id="compare-json"></pre></details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="replay-panel" role="tabpanel" aria-labelledby="replay-tab" hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Replay a witness</h1>
+          <p>Check whether both recorded observations reproduce in SQLite.</p>
+        </div>
+        <div class="actions">
+          <button id="open-witness" class="button secondary" type="button">Open witness file</button>
+          <button id="run-replay" class="button primary" type="submit" form="replay-form">Run replay</button>
+        </div>
+      </div>
+      <div class="workspace replay-workspace">
+        <form id="replay-form" class="card" aria-labelledby="witness-label">
+          <div class="card-heading"><h2><label id="witness-label" for="witness-json">Witness JSON</label></h2></div>
+          <div class="card-body">
+            <input id="witness-file" type="file" accept=".json,application/json" hidden aria-label="Witness file">
+            <textarea id="witness-json" class="witness-editor" rows="20" required spellcheck="false" autocapitalize="off" placeholder="Paste a version 1 witness"></textarea>
+          </div>
+        </form>
+        <section class="card result-card" aria-labelledby="replay-result-title">
+          <div class="card-heading"><h2 id="replay-result-title">Replay result</h2></div>
+          <div id="replay-status" class="status" role="status">
+            <strong>No replay yet</strong>
+            <p>Open a witness file or paste its JSON to get started.</p>
+          </div>
+          <div id="replay-details" class="result-details" hidden>
+            <details><summary>Response JSON</summary><pre id="replay-json"></pre></details>
+          </div>
+        </section>
+      </div>
+    </section>
+    <noscript><p class="notice">Enable JavaScript to run comparisons and replay witnesses in the playground.</p></noscript>
+  </main>
+</body>
+</html>

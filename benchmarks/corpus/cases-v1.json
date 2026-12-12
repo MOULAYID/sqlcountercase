@@ -1,0 +1,257 @@
+{
+  "format": "queryproof.benchmark-corpus",
+  "version": "1",
+  "license": "Apache-2.0",
+  "dialect": "sqlite",
+  "result_semantics": "unordered-positional-bag",
+  "schemas": {
+    "values": {
+      "tables": [
+        {
+          "name": "items",
+          "columns": [
+            {"name": "value", "type": "INTEGER", "nullable": true},
+            {"name": "marker", "type": "INTEGER", "nullable": true}
+          ],
+          "primary_key": null,
+          "foreign_keys": []
+        }
+      ]
+    },
+    "keys": {
+      "tables": [
+        {
+          "name": "parents",
+          "columns": [
+            {"name": "id", "type": "INTEGER", "nullable": false},
+            {"name": "payload", "type": "INTEGER", "nullable": true}
+          ],
+          "primary_key": "id",
+          "foreign_keys": []
+        },
+        {
+          "name": "children",
+          "columns": [
+            {"name": "id", "type": "INTEGER", "nullable": false},
+            {"name": "parent_id", "type": "INTEGER", "nullable": true}
+          ],
+          "primary_key": "id",
+          "foreign_keys": [{"column": "parent_id", "references_table": "parents"}]
+        }
+      ]
+    },
+    "bags": {
+      "tables": [
+        {
+          "name": "lhs",
+          "columns": [
+            {"name": "k", "type": "INTEGER", "nullable": true},
+            {"name": "value", "type": "INTEGER", "nullable": true}
+          ],
+          "primary_key": null,
+          "foreign_keys": []
+        },
+        {
+          "name": "rhs",
+          "columns": [{"name": "k", "type": "INTEGER", "nullable": true}],
+          "primary_key": null,
+          "foreign_keys": []
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "count-nonnull-filter",
+      "schema": "values",
+      "label": "equivalent",
+      "tags": ["aggregation", "null"],
+      "fixture": {"items": [[null, "0"], ["1", null], ["1", "2"]]},
+      "queries": {
+        "left": {"sql": "SELECT COUNT(value) FROM items", "expected": {"arity": 1, "rows": [["2"]]}},
+        "right": {"sql": "SELECT COUNT(*) FROM items WHERE value IS NOT NULL", "expected": {"arity": 1, "rows": [["2"]]}}
+      },
+      "rationale": "Each query counts every row occurrence with a non-NULL value. An ungrouped COUNT returns one row even when that count is zero."
+    },
+    {
+      "id": "de-morgan-three-valued",
+      "schema": "values",
+      "label": "equivalent",
+      "tags": ["null", "predicate", "duplicates"],
+      "fixture": {"items": [["1", "1"], ["1", "1"], [null, "1"], ["-1", null], ["0", "2"], ["2", "0"], [null, "0"]]},
+      "queries": {
+        "left": {"sql": "SELECT value FROM items WHERE NOT (value = 0 OR marker = 0)", "expected": {"arity": 1, "rows": [["1"], ["1"]]}},
+        "right": {"sql": "SELECT value FROM items WHERE NOT (value = 0) AND NOT (marker = 0)", "expected": {"arity": 1, "rows": [["1"], ["1"]]}}
+      },
+      "rationale": "Under SQLite three-valued logic, both predicates are TRUE exactly when both comparisons to zero are FALSE. The two projections retain the same occurrences."
+    },
+    {
+      "id": "reversed-signed-comparison",
+      "schema": "values",
+      "label": "equivalent",
+      "tags": ["predicate", "integer-boundary", "null"],
+      "fixture": {"items": [["-9223372036854775808", null], ["9223372036854775807", null], ["0", null], [null, null]]},
+      "queries": {
+        "left": {"sql": "SELECT value FROM items WHERE 0 < value", "expected": {"arity": 1, "rows": [["9223372036854775807"]]}},
+        "right": {"sql": "SELECT value FROM items WHERE value > 0", "expected": {"arity": 1, "rows": [["9223372036854775807"]]}}
+      },
+      "rationale": "Reversing the operands and direction gives the same comparison on every signed integer. Both comparisons of a NULL cell yield UNKNOWN."
+    },
+    {
+      "id": "distinct-on-primary-key",
+      "schema": "keys",
+      "label": "equivalent",
+      "tags": ["primary-key", "duplicates"],
+      "fixture": {"parents": [["1", null], ["2", null]], "children": []},
+      "queries": {
+        "left": {"sql": "SELECT DISTINCT id FROM parents", "expected": {"arity": 1, "rows": [["1"], ["2"]]}},
+        "right": {"sql": "SELECT id FROM parents", "expected": {"arity": 1, "rows": [["1"], ["2"]]}}
+      },
+      "rationale": "The declared primary key ensures each projected id occurs at most once, so DISTINCT leaves all multiplicities unchanged."
+    },
+    {
+      "id": "foreign-key-join-with-null-guard",
+      "schema": "keys",
+      "label": "equivalent",
+      "tags": ["foreign-key", "inner-join", "null"],
+      "fixture": {"parents": [["1", null], ["2", "5"]], "children": [["10", "1"], ["11", "1"], ["12", null]]},
+      "queries": {
+        "left": {"sql": "SELECT c.id FROM children AS c JOIN parents AS p ON c.parent_id = p.id", "expected": {"arity": 1, "rows": [["10"], ["11"]]}},
+        "right": {"sql": "SELECT id FROM children WHERE parent_id IS NOT NULL", "expected": {"arity": 1, "rows": [["10"], ["11"]]}}
+      },
+      "rationale": "Each non-NULL foreign key matches exactly one parent under the declared constraints. A NULL reference contributes no inner join row and fails the replacement filter."
+    },
+    {
+      "id": "null-rejecting-left-join",
+      "schema": "keys",
+      "label": "equivalent",
+      "tags": ["left-join", "inner-join", "primary-key", "null"],
+      "fixture": {"parents": [["1", null], ["2", "5"]], "children": [["10", "1"], ["11", "1"], ["12", null]]},
+      "queries": {
+        "left": {"sql": "SELECT p.id, c.id FROM parents AS p LEFT JOIN children AS c ON p.id = c.parent_id WHERE c.id IS NOT NULL", "expected": {"arity": 2, "rows": [["1", "10"], ["1", "11"]]}},
+        "right": {"sql": "SELECT p.id, c.id FROM parents AS p JOIN children AS c ON p.id = c.parent_id", "expected": {"arity": 2, "rows": [["1", "10"], ["1", "11"]]}}
+      },
+      "rationale": "Every matched child has a non-NULL primary key. The filter removes exactly the NULL-extended rows and preserves every matched pairing."
+    },
+    {
+      "id": "inner-join-commutation",
+      "schema": "bags",
+      "label": "equivalent",
+      "tags": ["inner-join", "duplicates", "null"],
+      "fixture": {"lhs": [["1", "9"], ["1", "9"], [null, "7"]], "rhs": [["1"], ["1"], [null]]},
+      "queries": {
+        "left": {"sql": "SELECT a.value, b.k FROM lhs AS a JOIN rhs AS b ON a.k = b.k", "expected": {"arity": 2, "rows": [["9", "1"], ["9", "1"], ["9", "1"], ["9", "1"]]}},
+        "right": {"sql": "SELECT a.value, b.k FROM rhs AS b JOIN lhs AS a ON b.k = a.k", "expected": {"arity": 2, "rows": [["9", "1"], ["9", "1"], ["9", "1"], ["9", "1"]]}}
+      },
+      "rationale": "Swapping the input sources gives a bijection on matching row occurrences, with unchanged positional projections. NULL-to-NULL equality remains UNKNOWN."
+    },
+    {
+      "id": "is-null-partition",
+      "schema": "values",
+      "label": "equivalent",
+      "tags": ["null", "predicate", "duplicates"],
+      "fixture": {"items": [[null, "1"], ["2", "0"], ["2", null]]},
+      "queries": {
+        "left": {"sql": "SELECT value, NULL FROM items WHERE value IS NULL OR value IS NOT NULL", "expected": {"arity": 2, "rows": [[null, null], ["2", null], ["2", null]]}},
+        "right": {"sql": "SELECT value, NULL FROM items", "expected": {"arity": 2, "rows": [[null, null], ["2", null], ["2", null]]}}
+      },
+      "rationale": "The two IS predicates partition all values, so their disjunction retains every row occurrence. Both sides preserve projection order and duplicates."
+    },
+    {
+      "id": "count-star-vs-nullable-column",
+      "schema": "values",
+      "label": "inequivalent",
+      "tags": ["aggregation", "null"],
+      "fixture": {"items": [[null, "1"]]},
+      "queries": {
+        "left": {"sql": "SELECT COUNT(*) FROM items", "expected": {"arity": 1, "rows": [["1"]]}},
+        "right": {"sql": "SELECT COUNT(value) FROM items", "expected": {"arity": 1, "rows": [["0"]]}}
+      },
+      "rationale": "COUNT(*) counts the only row. COUNT(value) skips its NULL value."
+    },
+    {
+      "id": "distinct-collapses-null-duplicates",
+      "schema": "values",
+      "label": "inequivalent",
+      "tags": ["null", "duplicates"],
+      "fixture": {"items": [[null, "1"], [null, "2"]]},
+      "queries": {
+        "left": {"sql": "SELECT value FROM items", "expected": {"arity": 1, "rows": [[null], [null]]}},
+        "right": {"sql": "SELECT DISTINCT value FROM items", "expected": {"arity": 1, "rows": [[null]]}}
+      },
+      "rationale": "Both input rows project NULL. DISTINCT retains one such tuple, while the plain projection retains two."
+    },
+    {
+      "id": "not-equal-with-explicit-null",
+      "schema": "values",
+      "label": "inequivalent",
+      "tags": ["null", "predicate"],
+      "fixture": {"items": [[null, "2"], ["1", "3"]]},
+      "queries": {
+        "left": {"sql": "SELECT value FROM items WHERE NOT (value = 0)", "expected": {"arity": 1, "rows": [["1"]]}},
+        "right": {"sql": "SELECT value FROM items WHERE value <> 0 OR value IS NULL", "expected": {"arity": 1, "rows": [[null], ["1"]]}}
+      },
+      "rationale": "The NULL row fails the left filter because NOT UNKNOWN remains UNKNOWN. The explicit IS NULL predicate makes the right filter TRUE on that row."
+    },
+    {
+      "id": "empty-result-arity",
+      "schema": "values",
+      "label": "inequivalent",
+      "tags": ["empty", "arity"],
+      "fixture": {"items": []},
+      "queries": {
+        "left": {"sql": "SELECT value FROM items", "expected": {"arity": 1, "rows": []}},
+        "right": {"sql": "SELECT value, marker FROM items", "expected": {"arity": 2, "rows": []}}
+      },
+      "rationale": "Both bags are empty, and their result column counts differ under the declared observation semantics."
+    },
+    {
+      "id": "foreign-key-join-without-null-guard",
+      "schema": "keys",
+      "label": "inequivalent",
+      "tags": ["foreign-key", "inner-join", "null", "empty"],
+      "fixture": {"parents": [], "children": [["10", null]]},
+      "queries": {
+        "left": {"sql": "SELECT c.id FROM children AS c JOIN parents AS p ON c.parent_id = p.id", "expected": {"arity": 1, "rows": []}},
+        "right": {"sql": "SELECT id FROM children", "expected": {"arity": 1, "rows": [["10"]]}}
+      },
+      "rationale": "A nullable foreign key is legal with an empty parent table. Dropping the join without adding a NULL guard exposes the unmatched child."
+    },
+    {
+      "id": "left-join-keeps-unmatched-parent",
+      "schema": "keys",
+      "label": "inequivalent",
+      "tags": ["left-join", "inner-join", "foreign-key", "null"],
+      "fixture": {"parents": [["1", "8"], ["2", "9"]], "children": [["10", "1"], ["11", "1"]]},
+      "queries": {
+        "left": {"sql": "SELECT p.id, c.id FROM parents AS p LEFT JOIN children AS c ON p.id = c.parent_id", "expected": {"arity": 2, "rows": [["1", "10"], ["1", "11"], ["2", null]]}},
+        "right": {"sql": "SELECT p.id, c.id FROM parents AS p JOIN children AS c ON p.id = c.parent_id", "expected": {"arity": 2, "rows": [["1", "10"], ["1", "11"]]}}
+      },
+      "rationale": "Parent 2 contributes a NULL-extended row only to the LEFT JOIN. Both queries retain the two matches for parent 1."
+    },
+    {
+      "id": "non-key-join-fanout",
+      "schema": "bags",
+      "label": "inequivalent",
+      "tags": ["inner-join", "duplicates"],
+      "fixture": {"lhs": [["1", "7"]], "rhs": [["1"], ["1"]]},
+      "queries": {
+        "left": {"sql": "SELECT a.value FROM lhs AS a JOIN rhs AS b ON a.k = b.k", "expected": {"arity": 1, "rows": [["7"], ["7"]]}},
+        "right": {"sql": "SELECT value FROM lhs", "expected": {"arity": 1, "rows": [["7"]]}}
+      },
+      "rationale": "The lone left row pairs with both right row occurrences. Dropping the join reduces its output multiplicity from two to one."
+    },
+    {
+      "id": "positional-column-swap",
+      "schema": "values",
+      "label": "inequivalent",
+      "tags": ["projection", "integer-boundary"],
+      "fixture": {"items": [["-9223372036854775808", "9223372036854775807"]]},
+      "queries": {
+        "left": {"sql": "SELECT value, marker FROM items", "expected": {"arity": 2, "rows": [["-9223372036854775808", "9223372036854775807"]]}},
+        "right": {"sql": "SELECT marker, value FROM items", "expected": {"arity": 2, "rows": [["9223372036854775807", "-9223372036854775808"]]}}
+      },
+      "rationale": "The two unequal cells swap positions, producing different tuples under positional comparison."
+    }
+  ]
+}

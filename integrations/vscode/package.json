@@ -1,0 +1,90 @@
+{
+  "name": "queryproof",
+  "displayName": "QueryProof",
+  "description": "Bounded SQL regression checks and witness replay through local QueryProof MCP.",
+  "version": "0.1.0",
+  "publisher": "queryproof",
+  "private": true,
+  "preview": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MOULAYID/sqlcountercase.git",
+    "directory": "integrations/vscode"
+  },
+  "engines": {"vscode": "^1.100.0"},
+  "categories": ["Testing"],
+  "main": "./src/extension.cjs",
+  "extensionKind": ["ui"],
+  "capabilities": {
+    "untrustedWorkspaces": {"supported": false},
+    "virtualWorkspaces": {"supported": false}
+  },
+  "contributes": {
+    "commands": [
+      {"command": "queryproof.captureBaseline", "category": "QueryProof", "title": "Capture Baseline SQL"},
+      {"command": "queryproof.compare", "category": "QueryProof", "title": "Compare SQL"},
+      {"command": "queryproof.replay", "category": "QueryProof", "title": "Replay Witness"}
+    ],
+    "configuration": {
+      "title": "QueryProof",
+      "properties": {
+        "queryproof.executable": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute path to the local QueryProof executable. An empty value uses PATH."
+        },
+        "queryproof.schemaPath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Workspace-relative fixture schema path. An empty value opens a file picker."
+        },
+        "queryproof.maxFixtures": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "default": 100,
+          "description": "Maximum number of fixtures to compare."
+        },
+        "queryproof.timeoutSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 3,
+          "default": 2,
+          "description": "Search timeout in seconds."
+        },
+        "queryproof.maxRowsPerTable": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 2,
+          "description": "Maximum generated rows per table."
+        },
+        "queryproof.integerDomain": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991},
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "default": [-1, 0, 1],
+          "description": "Distinct JavaScript-safe integers for synthetic fixtures."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/inputs.test.cjs test/mcp.test.cjs",
+    "test:host": "node test/run-host.cjs",
+    "vscode:prepublish": "node -e \"require('node:fs').copyFileSync('../../LICENSE','LICENSE')\"",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1"
+  }
+}

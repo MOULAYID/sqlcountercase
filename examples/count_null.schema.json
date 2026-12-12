@@ -1,0 +1,10 @@
+{
+  "tables": [
+    {
+      "name": "observations",
+      "columns": [{"name": "value", "type": "INTEGER", "nullable": true}],
+      "primary_key": null,
+      "foreign_keys": []
+    }
+  ]
+}

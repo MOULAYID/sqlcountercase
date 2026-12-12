@@ -1,0 +1,3493 @@
+{
+  "format": "queryproof.benchmark-resources",
+  "version": "1",
+  "corpus_sha256": "234990329375abce549881971374583dd25160ca48984c3be946c27e9764894b",
+  "environment": {
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "cpu_max": "100000 100000",
+    "memory_max_bytes": 536870912,
+    "python": "3.14.0",
+    "sqlite": "3.40.1",
+    "parseval": {
+      "parseval": "1.1.0",
+      "source_revision": "c2e0b2dac90b7ad86e3184a0753cfc64657e75b7"
+    },
+    "postgres": "postgres (PostgreSQL) 17.11",
+    "sqleq_revision": "a457a973a568cd66be79f3583ac32b526c32e774",
+    "memory_peak_available": true,
+    "image_id": "sha256:fc79dc140bcecc9967e255082cf96bdebcc6515cf9d4d6f8b9f5d14a79fe1800"
+  },
+  "search": {
+    "queryproof": {
+      "max_fixtures": 120,
+      "max_rows_per_table": 2,
+      "integer_domain": [
+        -1,
+        0,
+        1
+      ],
+      "fixture_timeout_seconds": 2
+    },
+    "parseval": "tool defaults",
+    "sqleq": {
+      "engine": "postgres",
+      "seed": 0,
+      "trials": 120,
+      "rows": 5
+    },
+    "tool_wall_seconds": 90
+  },
+  "repeats": 3,
+  "summary": {
+    "queryproof": {
+      "detected_cases": 8,
+      "detected_in_every_repeat": 8,
+      "inequivalent_cases": 9,
+      "controls_with_witness": 0,
+      "equivalent_controls": 8,
+      "cases_with_inconclusive_outcome": 9,
+      "cases_with_error_or_unconfirmed_witness": 0,
+      "unstable_case_outcomes": 0,
+      "by_tag": {
+        "aggregation": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "arity": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "duplicates": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "empty": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "foreign-key": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "inner-join": {
+          "detected": 3,
+          "inequivalent": 3
+        },
+        "integer-boundary": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "left-join": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "literal-exclusion": {
+          "detected": 0,
+          "inequivalent": 1
+        },
+        "null": {
+          "detected": 5,
+          "inequivalent": 5
+        },
+        "predicate": {
+          "detected": 1,
+          "inequivalent": 2
+        },
+        "projection": {
+          "detected": 1,
+          "inequivalent": 1
+        }
+      },
+      "resources_by_outcome": {
+        "inconclusive": {
+          "samples": 27,
+          "median_wall_ns": 29329268,
+          "median_cpu_usec": 29199,
+          "median_peak_memory_bytes": 20893696,
+          "max_peak_memory_bytes": 21221376
+        },
+        "witness": {
+          "samples": 24,
+          "median_wall_ns": 1714145.0,
+          "median_cpu_usec": 0.0,
+          "median_peak_memory_bytes": 20652032.0,
+          "max_peak_memory_bytes": 21155840
+        }
+      }
+    },
+    "parseval": {
+      "detected_cases": 9,
+      "detected_in_every_repeat": 9,
+      "inequivalent_cases": 9,
+      "controls_with_witness": 0,
+      "equivalent_controls": 8,
+      "cases_with_inconclusive_outcome": 0,
+      "cases_with_error_or_unconfirmed_witness": 0,
+      "unstable_case_outcomes": 0,
+      "by_tag": {
+        "aggregation": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "arity": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "duplicates": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "empty": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "foreign-key": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "inner-join": {
+          "detected": 3,
+          "inequivalent": 3
+        },
+        "integer-boundary": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "left-join": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "literal-exclusion": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "null": {
+          "detected": 5,
+          "inequivalent": 5
+        },
+        "predicate": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "projection": {
+          "detected": 1,
+          "inequivalent": 1
+        }
+      },
+      "resources_by_outcome": {
+        "no_witness": {
+          "samples": 24,
+          "median_wall_ns": 479667961.0,
+          "median_cpu_usec": 473232.0,
+          "median_peak_memory_bytes": 121974784.0,
+          "max_peak_memory_bytes": 197136384
+        },
+        "witness": {
+          "samples": 27,
+          "median_wall_ns": 444041610,
+          "median_cpu_usec": 435436,
+          "median_peak_memory_bytes": 104947712,
+          "max_peak_memory_bytes": 157691904
+        }
+      }
+    },
+    "sqleq": {
+      "detected_cases": 9,
+      "detected_in_every_repeat": 9,
+      "inequivalent_cases": 9,
+      "controls_with_witness": 0,
+      "equivalent_controls": 8,
+      "cases_with_inconclusive_outcome": 0,
+      "cases_with_error_or_unconfirmed_witness": 0,
+      "unstable_case_outcomes": 0,
+      "by_tag": {
+        "aggregation": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "arity": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "duplicates": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "empty": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "foreign-key": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "inner-join": {
+          "detected": 3,
+          "inequivalent": 3
+        },
+        "integer-boundary": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "left-join": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "literal-exclusion": {
+          "detected": 1,
+          "inequivalent": 1
+        },
+        "null": {
+          "detected": 5,
+          "inequivalent": 5
+        },
+        "predicate": {
+          "detected": 2,
+          "inequivalent": 2
+        },
+        "projection": {
+          "detected": 1,
+          "inequivalent": 1
+        }
+      },
+      "resources_by_outcome": {
+        "no_witness": {
+          "samples": 24,
+          "median_wall_ns": 1701279260.5,
+          "median_cpu_usec": 1258810.5,
+          "median_peak_memory_bytes": 175529984.0,
+          "max_peak_memory_bytes": 220487680
+        },
+        "witness": {
+          "samples": 27,
+          "median_wall_ns": 1192067643,
+          "median_cpu_usec": 1073495,
+          "median_peak_memory_bytes": 175554560,
+          "max_peak_memory_bytes": 176119808
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "tool": "queryproof",
+      "case": "count-nonnull-filter",
+      "repeat": 1,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 26357252,
+        "cpu_usec": 23990,
+        "peak_memory_bytes": 20893696
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "count-nonnull-filter",
+      "repeat": 1,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 821362566,
+        "cpu_usec": 717801,
+        "peak_memory_bytes": 197136384
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "count-nonnull-filter",
+      "repeat": 1,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 4305581987,
+        "cpu_usec": 2402318,
+        "peak_memory_bytes": 220487680
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "de-morgan-three-valued",
+      "repeat": 1,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 35342330,
+        "cpu_usec": 34801,
+        "peak_memory_bytes": 20627456
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "de-morgan-three-valued",
+      "repeat": 1,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 867354358,
+        "cpu_usec": 853438,
+        "peak_memory_bytes": 173686784
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "de-morgan-three-valued",
+      "repeat": 1,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1447225456,
+        "cpu_usec": 1405028,
+        "peak_memory_bytes": 175812608
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "reversed-signed-comparison",
+      "repeat": 1,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 35386075,
+        "cpu_usec": 33468,
+        "peak_memory_bytes": 21110784
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "reversed-signed-comparison",
+      "repeat": 1,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 538868020,
+        "cpu_usec": 530977,
+        "peak_memory_bytes": 147365888
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "reversed-signed-comparison",
+      "repeat": 1,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 2549715779,
+        "cpu_usec": 1067237,
+        "peak_memory_bytes": 174211072
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "distinct-on-primary-key",
+      "repeat": 1,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 35538791,
+        "cpu_usec": 33162,
+        "peak_memory_bytes": 20381696
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "distinct-on-primary-key",
+      "repeat": 1,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 492294592,
+        "cpu_usec": 485295,
+        "peak_memory_bytes": 103407616
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "distinct-on-primary-key",
+      "repeat": 1,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1474984077,
+        "cpu_usec": 1370800,
+        "peak_memory_bytes": 175644672
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "foreign-key-join-with-null-guard",
+      "repeat": 1,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 34722447,
+        "cpu_usec": 34009,
+        "peak_memory_bytes": 20901888
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "foreign-key-join-with-null-guard",
+      "repeat": 1,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 399678312,
+        "cpu_usec": 391748,
+        "peak_memory_bytes": 120905728
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "foreign-key-join-with-null-guard",
+      "repeat": 1,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 3022220174,
+        "cpu_usec": 1788661,
+        "peak_memory_bytes": 174968832
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "null-rejecting-left-join",
+      "repeat": 1,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 78512065,
+        "cpu_usec": 77457,
+        "peak_memory_bytes": 21131264
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "null-rejecting-left-join",
+      "repeat": 1,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 372739648,
+        "cpu_usec": 364999,
+        "peak_memory_bytes": 104120320
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "null-rejecting-left-join",
+      "repeat": 1,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 3140938565,
+        "cpu_usec": 1808390,
+        "peak_memory_bytes": 176054272
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "inner-join-commutation",
+      "repeat": 1,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 35640543,
+        "cpu_usec": 33961,
+        "peak_memory_bytes": 20623360
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "inner-join-commutation",
+      "repeat": 1,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 449636223,
+        "cpu_usec": 442234,
+        "peak_memory_bytes": 122351616
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "inner-join-commutation",
+      "repeat": 1,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 2954480723,
+        "cpu_usec": 1097907,
+        "peak_memory_bytes": 174477312
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "is-null-partition",
+      "repeat": 1,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 26888572,
+        "cpu_usec": 26359,
+        "peak_memory_bytes": 20905984
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "is-null-partition",
+      "repeat": 1,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 326671877,
+        "cpu_usec": 317308,
+        "peak_memory_bytes": 105050112
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "is-null-partition",
+      "repeat": 1,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 949930188,
+        "cpu_usec": 912533,
+        "peak_memory_bytes": 175284224
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "count-star-vs-nullable-column",
+      "repeat": 1,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1146762,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20914176
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "count-star-vs-nullable-column",
+      "repeat": 1,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 352201475,
+        "cpu_usec": 343175,
+        "peak_memory_bytes": 105299968
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "count-star-vs-nullable-column",
+      "repeat": 1,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 936644571,
+        "cpu_usec": 927349,
+        "peak_memory_bytes": 176119808
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "distinct-collapses-null-duplicates",
+      "repeat": 1,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 5,
+      "outcome": "witness",
+      "witness_rows": 2,
+      "witness_fixture": {
+        "items": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1604588,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20389888
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "distinct-collapses-null-duplicates",
+      "repeat": 1,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 2,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 431778757,
+        "cpu_usec": 421241,
+        "peak_memory_bytes": 139235328
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "distinct-collapses-null-duplicates",
+      "repeat": 1,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 869588546,
+        "cpu_usec": 863030,
+        "peak_memory_bytes": 175771648
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "not-equal-with-explicit-null",
+      "repeat": 1,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1803399,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 21008384
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "not-equal-with-explicit-null",
+      "repeat": 1,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 446996194,
+        "cpu_usec": 439860,
+        "peak_memory_bytes": 157052928
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "not-equal-with-explicit-null",
+      "repeat": 1,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 3350536005,
+        "cpu_usec": 1165898,
+        "peak_memory_bytes": 175308800
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "empty-result-arity",
+      "repeat": 1,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 1,
+      "outcome": "witness",
+      "witness_rows": 0,
+      "witness_fixture": {
+        "items": []
+      },
+      "resources": {
+        "wall_ns": 1103861,
+        "cpu_usec": 1387,
+        "peak_memory_bytes": 20910080
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "empty-result-arity",
+      "repeat": 1,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 498167100,
+        "cpu_usec": 491169,
+        "peak_memory_bytes": 104947712
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "empty-result-arity",
+      "repeat": 1,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 993458841,
+        "cpu_usec": 1000073,
+        "peak_memory_bytes": 175177728
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "foreign-key-join-without-null-guard",
+      "repeat": 1,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 8,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [],
+        "children": [
+          [
+            "0",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 3244778,
+        "cpu_usec": 2388,
+        "peak_memory_bytes": 20586496
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "foreign-key-join-without-null-guard",
+      "repeat": 1,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [],
+        "children": [
+          [
+            "1",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 334422051,
+        "cpu_usec": 326502,
+        "peak_memory_bytes": 86548480
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "foreign-key-join-without-null-guard",
+      "repeat": 1,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 3,
+      "witness_fixture": {
+        "parents": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            null
+          ]
+        ],
+        "children": [
+          [
+            "2",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1420891722,
+        "cpu_usec": 1425572,
+        "peak_memory_bytes": 175865856
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "left-join-keeps-unmatched-parent",
+      "repeat": 1,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "children": []
+      },
+      "resources": {
+        "wall_ns": 1644389,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20914176
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "left-join-keeps-unmatched-parent",
+      "repeat": 1,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "children": []
+      },
+      "resources": {
+        "wall_ns": 393450455,
+        "cpu_usec": 385360,
+        "peak_memory_bytes": 104251392
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "left-join-keeps-unmatched-parent",
+      "repeat": 1,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 3,
+      "witness_fixture": {
+        "parents": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            null
+          ]
+        ],
+        "children": [
+          [
+            "2",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1184121871,
+        "cpu_usec": 1183253,
+        "peak_memory_bytes": 175583232
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "non-key-join-fanout",
+      "repeat": 1,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "lhs": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "rhs": []
+      },
+      "resources": {
+        "wall_ns": 1957300,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20635648
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "non-key-join-fanout",
+      "repeat": 1,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "lhs": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "rhs": []
+      },
+      "resources": {
+        "wall_ns": 478591301,
+        "cpu_usec": 461217,
+        "peak_memory_bytes": 87879680
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "non-key-join-fanout",
+      "repeat": 1,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 10,
+      "witness_fixture": {
+        "lhs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rhs": [
+          [
+            "0"
+          ],
+          [
+            "1"
+          ],
+          [
+            "0"
+          ],
+          [
+            "0"
+          ],
+          [
+            "2"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1887098614,
+        "cpu_usec": 1875822,
+        "peak_memory_bytes": 175964160
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "positional-column-swap",
+      "repeat": 1,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1761695,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20348928
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "positional-column-swap",
+      "repeat": 1,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 475434928,
+        "cpu_usec": 469848,
+        "peak_memory_bytes": 87834624
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "positional-column-swap",
+      "repeat": 1,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 876106709,
+        "cpu_usec": 883831,
+        "peak_memory_bytes": 175706112
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "positive-value-excludes-seven",
+      "repeat": 1,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 22958943,
+        "cpu_usec": 21454,
+        "peak_memory_bytes": 20938752
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "positive-value-excludes-seven",
+      "repeat": 1,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            "7",
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 430385190,
+        "cpu_usec": 420744,
+        "peak_memory_bytes": 157691904
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "positive-value-excludes-seven",
+      "repeat": 1,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "7",
+            "1"
+          ],
+          [
+            "0",
+            "2"
+          ],
+          [
+            "8",
+            "0"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            "6",
+            "2"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1039323842,
+        "cpu_usec": 1012657,
+        "peak_memory_bytes": 175861760
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "count-nonnull-filter",
+      "repeat": 2,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 475628642,
+        "cpu_usec": 469420,
+        "peak_memory_bytes": 157212672
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "count-nonnull-filter",
+      "repeat": 2,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 2842098321,
+        "cpu_usec": 999164,
+        "peak_memory_bytes": 174960640
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "count-nonnull-filter",
+      "repeat": 2,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 22521619,
+        "cpu_usec": 22322,
+        "peak_memory_bytes": 21168128
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "de-morgan-three-valued",
+      "repeat": 2,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 483707280,
+        "cpu_usec": 477044,
+        "peak_memory_bytes": 173858816
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "de-morgan-three-valued",
+      "repeat": 2,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1454865064,
+        "cpu_usec": 1080446,
+        "peak_memory_bytes": 175157248
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "de-morgan-three-valued",
+      "repeat": 2,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 26552243,
+        "cpu_usec": 23596,
+        "peak_memory_bytes": 20844544
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "reversed-signed-comparison",
+      "repeat": 2,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 519982188,
+        "cpu_usec": 512895,
+        "peak_memory_bytes": 147632128
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "reversed-signed-comparison",
+      "repeat": 2,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1076355017,
+        "cpu_usec": 1036937,
+        "peak_memory_bytes": 175804416
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "reversed-signed-comparison",
+      "repeat": 2,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 25784604,
+        "cpu_usec": 23998,
+        "peak_memory_bytes": 20578304
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "distinct-on-primary-key",
+      "repeat": 2,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 320456501,
+        "cpu_usec": 311200,
+        "peak_memory_bytes": 103075840
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "distinct-on-primary-key",
+      "repeat": 2,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1217676599,
+        "cpu_usec": 1206155,
+        "peak_memory_bytes": 176164864
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "distinct-on-primary-key",
+      "repeat": 2,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 29246675,
+        "cpu_usec": 27056,
+        "peak_memory_bytes": 20635648
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "foreign-key-join-with-null-guard",
+      "repeat": 2,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 376859603,
+        "cpu_usec": 368194,
+        "peak_memory_bytes": 121667584
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "foreign-key-join-with-null-guard",
+      "repeat": 2,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1927574444,
+        "cpu_usec": 1785189,
+        "peak_memory_bytes": 175927296
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "foreign-key-join-with-null-guard",
+      "repeat": 2,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 35041388,
+        "cpu_usec": 34123,
+        "peak_memory_bytes": 20574208
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "null-rejecting-left-join",
+      "repeat": 2,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 341961285,
+        "cpu_usec": 334235,
+        "peak_memory_bytes": 104083456
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "null-rejecting-left-join",
+      "repeat": 2,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 3631585265,
+        "cpu_usec": 1596605,
+        "peak_memory_bytes": 175300608
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "null-rejecting-left-join",
+      "repeat": 2,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 32772681,
+        "cpu_usec": 33305,
+        "peak_memory_bytes": 20938752
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "inner-join-commutation",
+      "repeat": 2,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 390888143,
+        "cpu_usec": 381088,
+        "peak_memory_bytes": 122281984
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "inner-join-commutation",
+      "repeat": 2,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1114653491,
+        "cpu_usec": 1074802,
+        "peak_memory_bytes": 175718400
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "inner-join-commutation",
+      "repeat": 2,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 27782713,
+        "cpu_usec": 27206,
+        "peak_memory_bytes": 20881408
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "is-null-partition",
+      "repeat": 2,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 462367978,
+        "cpu_usec": 451030,
+        "peak_memory_bytes": 104996864
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "is-null-partition",
+      "repeat": 2,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1142548773,
+        "cpu_usec": 1105670,
+        "peak_memory_bytes": 175501312
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "is-null-partition",
+      "repeat": 2,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 24110274,
+        "cpu_usec": 23986,
+        "peak_memory_bytes": 20742144
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "count-star-vs-nullable-column",
+      "repeat": 2,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 421538349,
+        "cpu_usec": 411749,
+        "peak_memory_bytes": 105308160
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "count-star-vs-nullable-column",
+      "repeat": 2,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1449421674,
+        "cpu_usec": 1454229,
+        "peak_memory_bytes": 175554560
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "count-star-vs-nullable-column",
+      "repeat": 2,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1666595,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20353024
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "distinct-collapses-null-duplicates",
+      "repeat": 2,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 2,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 650861021,
+        "cpu_usec": 643528,
+        "peak_memory_bytes": 139399168
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "distinct-collapses-null-duplicates",
+      "repeat": 2,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1282204840,
+        "cpu_usec": 1252839,
+        "peak_memory_bytes": 174772224
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "distinct-collapses-null-duplicates",
+      "repeat": 2,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 5,
+      "outcome": "witness",
+      "witness_rows": 2,
+      "witness_fixture": {
+        "items": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1788101,
+        "cpu_usec": 998,
+        "peak_memory_bytes": 20508672
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "not-equal-with-explicit-null",
+      "repeat": 2,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 444041610,
+        "cpu_usec": 436951,
+        "peak_memory_bytes": 157196288
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "not-equal-with-explicit-null",
+      "repeat": 2,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1192067643,
+        "cpu_usec": 1191709,
+        "peak_memory_bytes": 175570944
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "not-equal-with-explicit-null",
+      "repeat": 2,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1569688,
+        "cpu_usec": 1433,
+        "peak_memory_bytes": 20357120
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "empty-result-arity",
+      "repeat": 2,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 587504591,
+        "cpu_usec": 577981,
+        "peak_memory_bytes": 105082880
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "empty-result-arity",
+      "repeat": 2,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 2745519953,
+        "cpu_usec": 1298410,
+        "peak_memory_bytes": 175284224
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "empty-result-arity",
+      "repeat": 2,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 1,
+      "outcome": "witness",
+      "witness_rows": 0,
+      "witness_fixture": {
+        "items": []
+      },
+      "resources": {
+        "wall_ns": 1660696,
+        "cpu_usec": 1280,
+        "peak_memory_bytes": 20627456
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "foreign-key-join-without-null-guard",
+      "repeat": 2,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [],
+        "children": [
+          [
+            "1",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 476721404,
+        "cpu_usec": 467183,
+        "peak_memory_bytes": 86573056
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "foreign-key-join-without-null-guard",
+      "repeat": 2,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 3,
+      "witness_fixture": {
+        "parents": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            null
+          ]
+        ],
+        "children": [
+          [
+            "2",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1453102748,
+        "cpu_usec": 1463336,
+        "peak_memory_bytes": 175841280
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "foreign-key-join-without-null-guard",
+      "repeat": 2,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 8,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [],
+        "children": [
+          [
+            "0",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 3892015,
+        "cpu_usec": 379,
+        "peak_memory_bytes": 21123072
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "left-join-keeps-unmatched-parent",
+      "repeat": 2,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "children": []
+      },
+      "resources": {
+        "wall_ns": 465202074,
+        "cpu_usec": 454978,
+        "peak_memory_bytes": 104259584
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "left-join-keeps-unmatched-parent",
+      "repeat": 2,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 3,
+      "witness_fixture": {
+        "parents": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            null
+          ]
+        ],
+        "children": [
+          [
+            "2",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1055122533,
+        "cpu_usec": 1063331,
+        "peak_memory_bytes": 175206400
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "left-join-keeps-unmatched-parent",
+      "repeat": 2,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "children": []
+      },
+      "resources": {
+        "wall_ns": 1785798,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20652032
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "non-key-join-fanout",
+      "repeat": 2,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "lhs": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "rhs": []
+      },
+      "resources": {
+        "wall_ns": 422051334,
+        "cpu_usec": 411237,
+        "peak_memory_bytes": 87662592
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "non-key-join-fanout",
+      "repeat": 2,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 10,
+      "witness_fixture": {
+        "lhs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rhs": [
+          [
+            "0"
+          ],
+          [
+            "1"
+          ],
+          [
+            "0"
+          ],
+          [
+            "0"
+          ],
+          [
+            "2"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 2925557680,
+        "cpu_usec": 1013368,
+        "peak_memory_bytes": 175665152
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "non-key-join-fanout",
+      "repeat": 2,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "lhs": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "rhs": []
+      },
+      "resources": {
+        "wall_ns": 2128097,
+        "cpu_usec": 1629,
+        "peak_memory_bytes": 21037056
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "positional-column-swap",
+      "repeat": 2,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 385272660,
+        "cpu_usec": 375459,
+        "peak_memory_bytes": 87375872
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "positional-column-swap",
+      "repeat": 2,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 2949884784,
+        "cpu_usec": 1072169,
+        "peak_memory_bytes": 174424064
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "positional-column-swap",
+      "repeat": 2,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1855704,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20652032
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "positive-value-excludes-seven",
+      "repeat": 2,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            "7",
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 618481013,
+        "cpu_usec": 613448,
+        "peak_memory_bytes": 157188096
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "positive-value-excludes-seven",
+      "repeat": 2,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "7",
+            "1"
+          ],
+          [
+            "0",
+            "2"
+          ],
+          [
+            "8",
+            "0"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            "6",
+            "2"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1743323166,
+        "cpu_usec": 1733711,
+        "peak_memory_bytes": 175546368
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "positive-value-excludes-seven",
+      "repeat": 2,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 25736399,
+        "cpu_usec": 22618,
+        "peak_memory_bytes": 21086208
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "count-nonnull-filter",
+      "repeat": 3,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1185400423,
+        "cpu_usec": 1158233,
+        "peak_memory_bytes": 175054848
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "count-nonnull-filter",
+      "repeat": 3,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 28665369,
+        "cpu_usec": 27571,
+        "peak_memory_bytes": 20611072
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "count-nonnull-filter",
+      "repeat": 3,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 528024545,
+        "cpu_usec": 519550,
+        "peak_memory_bytes": 157200384
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "de-morgan-three-valued",
+      "repeat": 3,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1214497728,
+        "cpu_usec": 1186039,
+        "peak_memory_bytes": 175812608
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "de-morgan-three-valued",
+      "repeat": 3,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 21940699,
+        "cpu_usec": 20522,
+        "peak_memory_bytes": 20967424
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "de-morgan-three-valued",
+      "repeat": 3,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 601958117,
+        "cpu_usec": 593978,
+        "peak_memory_bytes": 173834240
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "reversed-signed-comparison",
+      "repeat": 3,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1142031050,
+        "cpu_usec": 1112158,
+        "peak_memory_bytes": 175595520
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "reversed-signed-comparison",
+      "repeat": 3,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 26536351,
+        "cpu_usec": 23018,
+        "peak_memory_bytes": 20377600
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "reversed-signed-comparison",
+      "repeat": 3,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 513291258,
+        "cpu_usec": 505825,
+        "peak_memory_bytes": 147525632
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "distinct-on-primary-key",
+      "repeat": 3,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 3929537289,
+        "cpu_usec": 1655009,
+        "peak_memory_bytes": 175558656
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "distinct-on-primary-key",
+      "repeat": 3,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 40548112,
+        "cpu_usec": 37240,
+        "peak_memory_bytes": 20717568
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "distinct-on-primary-key",
+      "repeat": 3,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 634306407,
+        "cpu_usec": 624979,
+        "peak_memory_bytes": 103374848
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "foreign-key-join-with-null-guard",
+      "repeat": 3,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 2033102573,
+        "cpu_usec": 1933889,
+        "peak_memory_bytes": 176205824
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "foreign-key-join-with-null-guard",
+      "repeat": 3,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 38252618,
+        "cpu_usec": 36770,
+        "peak_memory_bytes": 21221376
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "foreign-key-join-with-null-guard",
+      "repeat": 3,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 426182697,
+        "cpu_usec": 416273,
+        "peak_memory_bytes": 120909824
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "null-rejecting-left-join",
+      "repeat": 3,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 2305068746,
+        "cpu_usec": 2179598,
+        "peak_memory_bytes": 175157248
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "null-rejecting-left-join",
+      "repeat": 3,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 45948929,
+        "cpu_usec": 45331,
+        "peak_memory_bytes": 20905984
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "null-rejecting-left-join",
+      "repeat": 3,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 390575144,
+        "cpu_usec": 385372,
+        "peak_memory_bytes": 104140800
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "inner-join-commutation",
+      "repeat": 3,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 1333378082,
+        "cpu_usec": 1311466,
+        "peak_memory_bytes": 175480832
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "inner-join-commutation",
+      "repeat": 3,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 35549934,
+        "cpu_usec": 35707,
+        "peak_memory_bytes": 21147648
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "inner-join-commutation",
+      "repeat": 3,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 786331586,
+        "cpu_usec": 776468,
+        "peak_memory_bytes": 122679296
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "is-null-partition",
+      "repeat": 3,
+      "native_verdict": "NO-COUNTEREXAMPLE",
+      "exit_code": 0,
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 2191612852,
+        "cpu_usec": 1632248,
+        "peak_memory_bytes": 174657536
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "is-null-partition",
+      "repeat": 3,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 37058906,
+        "cpu_usec": 35974,
+        "peak_memory_bytes": 20946944
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "is-null-partition",
+      "repeat": 3,
+      "native_verdict": "UNKNOWN",
+      "diagnostic": "no counterexample found",
+      "outcome": "no_witness",
+      "resources": {
+        "wall_ns": 494845023,
+        "cpu_usec": 487419,
+        "peak_memory_bytes": 105263104
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "count-star-vs-nullable-column",
+      "repeat": 3,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1365505270,
+        "cpu_usec": 1367225,
+        "peak_memory_bytes": 175443968
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "count-star-vs-nullable-column",
+      "repeat": 3,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1520085,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 21155840
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "count-star-vs-nullable-column",
+      "repeat": 3,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 378777481,
+        "cpu_usec": 365756,
+        "peak_memory_bytes": 105574400
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "distinct-collapses-null-duplicates",
+      "repeat": 3,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 839571027,
+        "cpu_usec": 844017,
+        "peak_memory_bytes": 175534080
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "distinct-collapses-null-duplicates",
+      "repeat": 3,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 5,
+      "outcome": "witness",
+      "witness_rows": 2,
+      "witness_fixture": {
+        "items": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1440280,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20893696
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "distinct-collapses-null-duplicates",
+      "repeat": 3,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 2,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 411696314,
+        "cpu_usec": 402591,
+        "peak_memory_bytes": 139231232
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "not-equal-with-explicit-null",
+      "repeat": 3,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 958541865,
+        "cpu_usec": 954491,
+        "peak_memory_bytes": 175513600
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "not-equal-with-explicit-null",
+      "repeat": 3,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1234970,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20643840
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "not-equal-with-explicit-null",
+      "repeat": 3,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 421681695,
+        "cpu_usec": 414790,
+        "peak_memory_bytes": 156684288
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "empty-result-arity",
+      "repeat": 3,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 979947461,
+        "cpu_usec": 983724,
+        "peak_memory_bytes": 175419392
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "empty-result-arity",
+      "repeat": 3,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 1,
+      "outcome": "witness",
+      "witness_rows": 0,
+      "witness_fixture": {
+        "items": []
+      },
+      "resources": {
+        "wall_ns": 1123264,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 20889600
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "empty-result-arity",
+      "repeat": 3,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 473489442,
+        "cpu_usec": 463514,
+        "peak_memory_bytes": 104599552
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "foreign-key-join-without-null-guard",
+      "repeat": 3,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 3,
+      "witness_fixture": {
+        "parents": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            null
+          ]
+        ],
+        "children": [
+          [
+            "2",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1068375525,
+        "cpu_usec": 1073495,
+        "peak_memory_bytes": 176095232
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "foreign-key-join-without-null-guard",
+      "repeat": 3,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 8,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [],
+        "children": [
+          [
+            "0",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 4247440,
+        "cpu_usec": 1629,
+        "peak_memory_bytes": 20623360
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "foreign-key-join-without-null-guard",
+      "repeat": 3,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [],
+        "children": [
+          [
+            "1",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 421267586,
+        "cpu_usec": 409835,
+        "peak_memory_bytes": 86577152
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "left-join-keeps-unmatched-parent",
+      "repeat": 3,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 3,
+      "witness_fixture": {
+        "parents": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            null
+          ]
+        ],
+        "children": [
+          [
+            "2",
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1968668059,
+        "cpu_usec": 1124213,
+        "peak_memory_bytes": 174796800
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "left-join-keeps-unmatched-parent",
+      "repeat": 3,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "children": []
+      },
+      "resources": {
+        "wall_ns": 2087315,
+        "cpu_usec": 905,
+        "peak_memory_bytes": 20869120
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "left-join-keeps-unmatched-parent",
+      "repeat": 3,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "parents": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "children": []
+      },
+      "resources": {
+        "wall_ns": 461131284,
+        "cpu_usec": 450342,
+        "peak_memory_bytes": 103940096
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "non-key-join-fanout",
+      "repeat": 3,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 10,
+      "witness_fixture": {
+        "lhs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rhs": [
+          [
+            "0"
+          ],
+          [
+            "1"
+          ],
+          [
+            "0"
+          ],
+          [
+            "0"
+          ],
+          [
+            "2"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 991937088,
+        "cpu_usec": 993288,
+        "peak_memory_bytes": 175722496
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "non-key-join-fanout",
+      "repeat": 3,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "lhs": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "rhs": []
+      },
+      "resources": {
+        "wall_ns": 2632744,
+        "cpu_usec": 1131,
+        "peak_memory_bytes": 20643840
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "non-key-join-fanout",
+      "repeat": 3,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "lhs": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "rhs": []
+      },
+      "resources": {
+        "wall_ns": 448617398,
+        "cpu_usec": 435436,
+        "peak_memory_bytes": 88317952
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "positional-column-swap",
+      "repeat": 3,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            null,
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1753960193,
+        "cpu_usec": 1044652,
+        "peak_memory_bytes": 174276608
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "positional-column-swap",
+      "repeat": 3,
+      "native_verdict": "COUNTEREXAMPLE_FOUND",
+      "fixtures_checked": 3,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            null,
+            "0"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1395584,
+        "cpu_usec": 0,
+        "peak_memory_bytes": 21086208
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "positional-column-swap",
+      "repeat": 3,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 371091771,
+        "cpu_usec": 359547,
+        "peak_memory_bytes": 88109056
+      }
+    },
+    {
+      "tool": "sqleq",
+      "case": "positive-value-excludes-seven",
+      "repeat": 3,
+      "native_verdict": "NOT-EQUIVALENT",
+      "exit_code": 0,
+      "outcome": "witness",
+      "witness_rows": 5,
+      "witness_fixture": {
+        "items": [
+          [
+            "7",
+            "1"
+          ],
+          [
+            "0",
+            "2"
+          ],
+          [
+            "8",
+            "0"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            "6",
+            "2"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 1119181971,
+        "cpu_usec": 1120345,
+        "peak_memory_bytes": 175554560
+      }
+    },
+    {
+      "tool": "queryproof",
+      "case": "positive-value-excludes-seven",
+      "repeat": 3,
+      "native_verdict": "INCONCLUSIVE",
+      "fixtures_checked": 120,
+      "diagnostic": "SQLite limit exceeded: max_fixtures",
+      "limit": "max_fixtures",
+      "outcome": "inconclusive",
+      "resources": {
+        "wall_ns": 29329268,
+        "cpu_usec": 29199,
+        "peak_memory_bytes": 20615168
+      }
+    },
+    {
+      "tool": "parseval",
+      "case": "positive-value-excludes-seven",
+      "repeat": 3,
+      "native_verdict": "NEQ",
+      "diagnostic": null,
+      "outcome": "witness",
+      "witness_rows": 1,
+      "witness_fixture": {
+        "items": [
+          [
+            "7",
+            "1"
+          ]
+        ]
+      },
+      "resources": {
+        "wall_ns": 710183446,
+        "cpu_usec": 701117,
+        "peak_memory_bytes": 157192192
+      }
+    }
+  ]
+}

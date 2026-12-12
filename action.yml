@@ -1,0 +1,56 @@
+name: SQLCountercase
+description: Search bounded SQLite fixtures for a SQL regression or replay a saved witness
+inputs:
+  operation:
+    description: compare or replay
+    default: compare
+  schema:
+    description: Schema JSON path for compare
+  left:
+    description: Reference SELECT text for compare
+  right:
+    description: Candidate SELECT text for compare
+  max-fixtures:
+    description: Optional comparison fixture budget
+  max-rows-per-table:
+    description: Optional generated row bound
+  integer-domain:
+    description: Optional comma-separated integer domain for compare
+  timeout-seconds:
+    description: Optional timeout for the selected operation
+  witness-out:
+    description: Optional new file for the witness found by compare
+  witness:
+    description: Saved version 1 witness path for replay
+  fail-on-counterexample:
+    description: Fail the compare step when it finds a counterexample
+    default: 'true'
+outputs:
+  verdict:
+    description: QueryProof JSON verdict
+    value: ${{ steps.queryproof.outputs.verdict }}
+  exit-code:
+    description: Original QueryProof exit status before applying the comparison policy
+    value: ${{ steps.queryproof.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.14'
+    - id: queryproof
+      shell: bash
+      env:
+        QUERYPROOF_ACTION_PATH: ${{ github.action_path }}
+        QUERYPROOF_OPERATION: ${{ inputs.operation }}
+        QUERYPROOF_SCHEMA: ${{ inputs.schema }}
+        QUERYPROOF_LEFT: ${{ inputs.left }}
+        QUERYPROOF_RIGHT: ${{ inputs.right }}
+        QUERYPROOF_MAX_FIXTURES: ${{ inputs.max-fixtures }}
+        QUERYPROOF_MAX_ROWS_PER_TABLE: ${{ inputs.max-rows-per-table }}
+        QUERYPROOF_INTEGER_DOMAIN: ${{ inputs.integer-domain }}
+        QUERYPROOF_TIMEOUT_SECONDS: ${{ inputs.timeout-seconds }}
+        QUERYPROOF_WITNESS_OUT: ${{ inputs.witness-out }}
+        QUERYPROOF_WITNESS: ${{ inputs.witness }}
+        QUERYPROOF_FAIL_ON_COUNTEREXAMPLE: ${{ inputs.fail-on-counterexample }}
+      run: python -I "$QUERYPROOF_ACTION_PATH/scripts/run_action.py"

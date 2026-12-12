@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlcountercase"
+version = "0.1.0rc1"
+description = "Building blocks for reproducible SQL regression testing"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/MOULAYID/sqlcountercase"
+Issues = "https://github.com/MOULAYID/sqlcountercase/issues"
+
+[project.scripts]
+sqlcountercase = "queryproof.cli:main"
+queryproof = "queryproof.cli:main"
+
+[project.optional-dependencies]
+duckdb = ["duckdb>=1.4.3,<2"]
+mcp = ["mcp>=1.28,<2"]
+notebook = ["jupyterlab>=4.2,<5"]
+postgres = ["psycopg[binary]>=3.2,<4"]
+test = [
+    "pytest>=8",
+    "duckdb>=1.4.3,<2",
+    "jsonschema>=4.18",
+    "mcp>=1.28,<2",
+    "nbclient>=0.10,<1",
+    "ipykernel>=6.29,<8",
+]
+
+[tool.setuptools.package-data]
+queryproof = ["playground/*.html", "playground/*.css", "playground/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

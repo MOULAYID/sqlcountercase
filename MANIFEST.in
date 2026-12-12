@@ -1,0 +1,12 @@
+include CHANGELOG.md CONTRIBUTING.md FORMAL_SPECIFICATION.md KNOWN_LIMITATIONS.md SECURITY.md
+include docs/*.md docs/*.json
+include scripts/build_release.py scripts/release_oci_manifest.py
+recursive-include examples *.py *.json
+include examples/ai_sql_validation/baseline.sql examples/ai_sql_validation/candidate.md
+include examples/ai_sql_validation/revised.sql
+include examples/jupyter/sql_regression.ipynb
+include examples/dbt_regression/dbt_project.yml examples/dbt_regression/profiles.yml
+include examples/dbt_regression/models/count_observations.sql
+recursive-include benchmarks *.py *.json *.md *.Dockerfile
+recursive-include tests test_*.py
+include tests/playground_browser.cjs

@@ -1,0 +1,26 @@
+{
+  "format": "queryproof.witness",
+  "version": "1",
+  "engine": {"name": "sqlite", "version": "3.50.4"},
+  "schema": {
+    "tables": [
+      {
+        "name": "observations",
+        "columns": [{"name": "value", "type": "INTEGER", "nullable": true}],
+        "primary_key": null,
+        "foreign_keys": []
+      }
+    ]
+  },
+  "fixture": {"observations": [[null]]},
+  "queries": {
+    "left": {
+      "sql": "SELECT COUNT(*) FROM observations",
+      "expected": {"arity": 1, "rows": [["1"]]}
+    },
+    "right": {
+      "sql": "SELECT COUNT(value) FROM observations",
+      "expected": {"arity": 1, "rows": [["0"]]}
+    }
+  }
+}

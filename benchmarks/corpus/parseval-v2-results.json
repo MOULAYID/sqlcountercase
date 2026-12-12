@@ -1,0 +1,410 @@
+{
+  "format": "queryproof.benchmark-competitor",
+  "version": "1",
+  "corpus_version": "2",
+  "corpus_sha256": "234990329375abce549881971374583dd25160ca48984c3be946c27e9764894b",
+  "tool": "parseval",
+  "environment": {
+    "python": "3.14.0",
+    "sqlite": "3.50.4",
+    "parseval": "1.1.0",
+    "source_revision": "c2e0b2dac90b7ad86e3184a0753cfc64657e75b7",
+    "search": {
+      "engine": "sqlite",
+      "configuration": "tool defaults"
+    }
+  },
+  "cases": {
+    "count-nonnull-filter": {
+      "verdict": "UNKNOWN",
+      "error": "no counterexample found"
+    },
+    "de-morgan-three-valued": {
+      "verdict": "UNKNOWN",
+      "error": "no counterexample found"
+    },
+    "reversed-signed-comparison": {
+      "verdict": "UNKNOWN",
+      "error": "no counterexample found"
+    },
+    "distinct-on-primary-key": {
+      "verdict": "UNKNOWN",
+      "error": "no counterexample found"
+    },
+    "foreign-key-join-with-null-guard": {
+      "verdict": "UNKNOWN",
+      "error": "no counterexample found"
+    },
+    "null-rejecting-left-join": {
+      "verdict": "UNKNOWN",
+      "error": "no counterexample found"
+    },
+    "inner-join-commutation": {
+      "verdict": "UNKNOWN",
+      "error": "no counterexample found"
+    },
+    "is-null-partition": {
+      "verdict": "UNKNOWN",
+      "error": "no counterexample found"
+    },
+    "count-star-vs-nullable-column": {
+      "verdict": "NEQ",
+      "error": null,
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              null,
+              "1"
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "0"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true,
+        "reported_bags_match": true
+      }
+    },
+    "distinct-collapses-null-duplicates": {
+      "verdict": "NEQ",
+      "error": null,
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true,
+        "reported_bags_match": true
+      }
+    },
+    "not-equal-with-explicit-null": {
+      "verdict": "NEQ",
+      "error": null,
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              null,
+              "1"
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                null
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true,
+        "reported_bags_match": true
+      }
+    },
+    "empty-result-arity": {
+      "verdict": "NEQ",
+      "error": null,
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "1",
+              "1"
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "diverges": true,
+        "reported_bags_match": true
+      }
+    },
+    "foreign-key-join-without-null-guard": {
+      "verdict": "NEQ",
+      "error": null,
+      "sqlite_replay": {
+        "fixture": {
+          "parents": [],
+          "children": [
+            [
+              "1",
+              null
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true,
+        "reported_bags_match": true
+      }
+    },
+    "left-join-keeps-unmatched-parent": {
+      "verdict": "NEQ",
+      "error": null,
+      "sqlite_replay": {
+        "fixture": {
+          "parents": [
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "children": []
+        },
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                null
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "diverges": true,
+        "reported_bags_match": true
+      }
+    },
+    "non-key-join-fanout": {
+      "verdict": "NEQ",
+      "error": null,
+      "sqlite_replay": {
+        "fixture": {
+          "lhs": [
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "rhs": []
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [
+              [
+                "1"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true,
+        "reported_bags_match": true
+      }
+    },
+    "positional-column-swap": {
+      "verdict": "NEQ",
+      "error": null,
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "1",
+              "2"
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 2,
+            "rows": [
+              [
+                "1",
+                "2"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          },
+          "right": {
+            "arity": 2,
+            "rows": [
+              [
+                "2",
+                "1"
+              ]
+            ],
+            "column_types": [
+              null,
+              null
+            ]
+          }
+        },
+        "diverges": true,
+        "reported_bags_match": true
+      }
+    },
+    "positive-value-excludes-seven": {
+      "verdict": "NEQ",
+      "error": null,
+      "sqlite_replay": {
+        "fixture": {
+          "items": [
+            [
+              "7",
+              "1"
+            ]
+          ]
+        },
+        "observations": {
+          "left": {
+            "arity": 1,
+            "rows": [
+              [
+                "7"
+              ]
+            ],
+            "column_types": [
+              null
+            ]
+          },
+          "right": {
+            "arity": 1,
+            "rows": [],
+            "column_types": [
+              null
+            ]
+          }
+        },
+        "diverges": true,
+        "reported_bags_match": true
+      }
+    }
+  }
+}
