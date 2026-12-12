@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0rc2 · 2026-12-12
+
+- Shortened the quickstart and showed the one-row SQL counterexample
+  and replay result.
+- Added a standalone GitHub Actions example pinned to the public
+  SQLCountercase repository.
+- Unified the public documentation and moved detailed Python API
+  examples into a separate guide.
+
 ## 0.1.0rc1 · 2026-12-11
 
 - Prepared the first release candidate with a source distribution

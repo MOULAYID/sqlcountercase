@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sqlcountercase"
-version = "0.1.0rc1"
+version = "0.1.0rc2"
 description = "Building blocks for reproducible SQL regression testing"
 readme = "README.md"
 requires-python = ">=3.11"
