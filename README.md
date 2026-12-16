@@ -1,5 +1,11 @@
 # SQLCountercase
 
+## Explore the workflow
+
+- [CLI reference](docs/cli.md) covers comparison and replay.
+- [Search budgets and results](docs/bounded-search.md) explains what a search can establish.
+- [Known limitations](KNOWN_LIMITATIONS.md) records execution and coverage boundaries. A counterexample shows a difference; a bounded search without a witness only describes that search.
+
 Find a tiny database that makes two SQL queries return different results.
 
 SQLCountercase checks SQL refactors, dbt models, and generated queries
