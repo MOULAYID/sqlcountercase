@@ -1,4 +1,4 @@
-"""Run the checked-in corpus directly on independent native SQL engines."""
+"""Run a trusted corpus directly on independent native SQL engines."""
 
 import argparse
 import hashlib
@@ -162,7 +162,10 @@ def report_passed(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--corpus", type=Path, default=CORPUS_PATH)
+    parser.add_argument(
+        "--corpus", type=Path, default=CORPUS_PATH,
+        help="trusted local corpus only; its SQL runs directly in the native engines",
+    )
     parser.add_argument("--output", type=Path, help="Save the JSON report to this file")
     args = parser.parse_args()
     corpus = json.loads(args.corpus.read_text(encoding="utf-8"))

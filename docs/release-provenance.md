@@ -1,0 +1,24 @@
+# Release verification
+
+Use the [GitHub release](https://github.com/MOULAYID/sqlcountercase/releases/tag/v0.1.0rc2)
+or [PyPI release files](https://pypi.org/project/sqlcountercase/0.1.0rc2/#files)
+to obtain the `0.1.0rc2` wheel. Both hosts list the same SHA-256 digest for
+`sqlcountercase-0.1.0rc2-py3-none-any.whl`:
+
+```text
+6128f1c650c94879edafaba4d16e4b713247ca3d0e3cb7685d604864f11fb521
+```
+
+Before installing, compute the wheel's digest:
+
+```sh
+python -m pip hash sqlcountercase-0.1.0rc2-py3-none-any.whl
+```
+
+The value after `--hash=sha256:` must match exactly. If it does not match,
+do not install that file. For another version, check the exact filename and
+digest in that version's release metadata; do not reuse the value above.
+
+A matching digest confirms the file matches the published bytes. It is not
+a signature or proof of how or where the wheel was built. PyPI does not
+list a provenance attestation for the `0.1.0rc2` wheel.

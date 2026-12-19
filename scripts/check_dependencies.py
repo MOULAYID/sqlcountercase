@@ -1,4 +1,4 @@
-"""Check fresh runtime and build/test Python environments for known advisories."""
+"""Check isolated Python installations for known dependency advisories."""
 
 import json
 import os
@@ -45,17 +45,24 @@ def main():
     with tempfile.TemporaryDirectory(prefix="queryproof-dependencies-") as directory:
         work = Path(directory)
         development = _create_environment(work / "development")
-        runtime = _create_environment(work / "runtime")
         _pip(development, "install", "--upgrade", "pip", *metadata["build-system"]["requires"])
         _pip(development, "wheel", "--no-build-isolation", "--no-deps", "--wheel-dir", work, PROJECT)
         (wheel,) = work.glob("*.whl")
-        _pip(runtime, "install", "--upgrade", "pip")
-        _pip(runtime, "install", wheel)
         _pip(development, "install", f"{wheel}[test]")
+
+        # Keep these extras separate so build/test packages cannot change which
+        # versions are selected for the published installation variants.
+        environments = [("build-test", development)]
+        for extra in ("", "postgres", "notebook"):
+            name = extra or "runtime"
+            python = _create_environment(work / name)
+            _pip(python, "install", "--upgrade", "pip")
+            _pip(python, "install", f"{wheel}[{extra}]" if extra else wheel)
+            environments.append((name, python))
 
         results = [
             _audit(python, work / f"{name}.txt", metadata["project"]["name"])
-            for name, python in (("runtime", runtime), ("build-test", development))
+            for name, python in environments
         ]
     return 1 if any(results) else 0
 

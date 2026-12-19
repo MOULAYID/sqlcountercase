@@ -28,9 +28,10 @@ The [generated SQL workflow](docs/ai-sql-validation.md) reads local
 artifacts and applies SQL admission inside the same disposable workers.
 It confirms counterexamples in a separate worker before export.
 
-CI checks the resolved Python dependencies in clean runtime and
-build/test environments. Release artifact identity and verification
-are described in the [signed build provenance plan](docs/release-provenance.md).
+CI checks resolved Python dependencies in separate environments for the
+base install, build/test, the PostgreSQL extra, and the notebook extra.
+[Release verification](docs/release-provenance.md) explains how to check the
+published wheel and what that check does not establish.
 
 Report security issues privately to the maintainers using the repository's
 private vulnerability reporting feature if available, or through an existing
