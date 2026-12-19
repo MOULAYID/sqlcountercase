@@ -2,7 +2,7 @@
 
 const path = require("node:path");
 const {TextDecoder} = require("node:util");
-const {open, stat} = require("node:fs/promises");
+const fs = require("node:fs/promises");
 
 const COMPARE_BYTES = 256 * 1024;
 const WITNESS_BYTES = 8 * 1024 * 1024;
@@ -26,12 +26,17 @@ function parseObject(text, label) {
   return value;
 }
 
-async function readSchema(filename) {
-  const attributes = await stat(filename);
-  if (!attributes.isFile() || attributes.size > COMPARE_BYTES) {
-    throw new Error("Choose a local fixture schema file of at most 256 KiB.");
+async function readSchema(filename, {constants, open, stat} = fs) {
+  const {O_RDONLY, O_NONBLOCK} = constants;
+  const nonblocking = typeof O_NONBLOCK === "number" && O_NONBLOCK > 0;
+  if (!nonblocking) {
+    // Preserve the early pathname check on platforms without nonblocking open.
+    const attributes = await stat(filename);
+    if (!attributes.isFile() || attributes.size > COMPARE_BYTES) {
+      throw new Error("Choose a local fixture schema file of at most 256 KiB.");
+    }
   }
-  const file = await open(filename, "r");
+  const file = await open(filename, nonblocking ? O_RDONLY | O_NONBLOCK : "r");
   try {
     const stat = await file.stat();
     if (!stat.isFile() || stat.size > COMPARE_BYTES) {

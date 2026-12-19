@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const {test} = require("node:test");
-const {mkdtemp, writeFile, unlink, rmdir} = require("node:fs/promises");
+const {mkdtemp, writeFile, unlink, rmdir, rm, symlink} = require("node:fs/promises");
 const {tmpdir} = require("node:os");
 const path = require("node:path");
 const {comparisonArguments, readSchema, replayArguments, serverExecutable, workspaceSchema} = require("../src/inputs.cjs");
@@ -56,6 +56,65 @@ test("schema reading enforces the byte cap and valid UTF-8", async () => {
     await unlink(file);
     await rmdir(root);
   }
+});
+
+test("schema reading checks the opened descriptor when nonblocking open is available", async () => {
+  let closed = false;
+  const io = {
+    constants: {O_RDONLY: 0, O_NONBLOCK: 4},
+    stat: async () => assert.fail("the nonblocking path must not pre-stat the pathname"),
+    open: async (filename, flags) => {
+      assert.equal(filename, "fixture.json");
+      assert.equal(flags, 4);
+      return {
+        stat: async () => ({isFile: () => false, size: 0}),
+        read: async () => assert.fail("only a regular file can be read"),
+        close: async () => { closed = true; },
+      };
+    },
+  };
+  await assert.rejects(readSchema("fixture.json", io), /Choose a local fixture schema/);
+  assert.equal(closed, true);
+});
+
+test("schema reading keeps the pathname guard when nonblocking open is unavailable", async () => {
+  const expected = '{"tables":[]}';
+  const events = [];
+  const attributes = {isFile: () => true, size: Buffer.byteLength(expected)};
+  const io = {
+    constants: {O_RDONLY: 0},
+    stat: async () => { events.push("path stat"); return attributes; },
+    open: async (filename, flags) => {
+      assert.equal(filename, "fixture.json");
+      assert.equal(flags, "r");
+      events.push("open");
+      return {
+        stat: async () => { events.push("fd stat"); return attributes; },
+        read: async (buffer, offset, length, position) => ({
+          bytesRead: position === 0 ? buffer.write(expected, offset, length) : 0,
+        }),
+        close: async () => { events.push("close"); },
+      };
+    },
+  };
+  assert.equal(await readSchema("fixture.json", io), expected);
+  assert.deepEqual(events, ["path stat", "open", "fd stat", "close"]);
+});
+
+test("schema reading can still follow a local link to an ordinary fixture", async (t) => {
+  const root = await mkdtemp(path.join(tmpdir(), "queryproof-schema-link-"));
+  t.after(() => rm(root, {recursive: true, force: true}));
+  const file = path.join(root, "fixture.json");
+  const link = path.join(root, "linked-fixture.json");
+  await writeFile(file, '{"tables":[]}');
+  try {
+    await symlink(file, link, "file");
+  } catch (error) {
+    if (process.platform !== "win32" || !["EACCES", "EPERM"].includes(error.code)) throw error;
+    t.skip("creating a file link on Windows can require additional privileges");
+    return;
+  }
+  assert.equal(await readSchema(link), '{"tables":[]}');
 });
 
 test("workspace settings cannot use a parent path or an executable command line", () => {
