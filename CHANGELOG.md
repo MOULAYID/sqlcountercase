@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0rc3 · release candidate
+
+- Includes six commits since rc2 covering container dependency/security floors, schema-file input validation for the VS Code integration, documentation, and dependency auditing.
+- Adds a gated GitHub prerelease build with clean-wheel smoke verification and SHA-256 checksums. PyPI publication is separate and requires an authorized publisher.
+
 ## 0.1.0rc2 · 2026-12-12
 
 - Shortened the quickstart and showed the one-row SQL counterexample

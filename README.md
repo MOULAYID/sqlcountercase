@@ -17,7 +17,7 @@ and requires no account.
 
 ## Find and replay a SQL regression
 
-Use Python 3.11 or later. Install the prerelease from PyPI, then download the demo schema into your working directory.
+Use Python 3.11 or later. The repository targets rc3. Use the existing rc2 PyPI quickstart below, or the [GitHub rc3 prerelease](https://github.com/MOULAYID/sqlcountercase/releases/tag/v0.1.0rc3) once its gated build completes. PyPI publication is separate. Download the matching demo schema into your working directory.
 
 ```sh
 python -m pip install sqlcountercase==0.1.0rc2

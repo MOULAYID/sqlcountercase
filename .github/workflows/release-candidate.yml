@@ -1,0 +1,48 @@
+name: Build and publish release candidate
+on:
+  push:
+    branches: [main]
+    paths: [pyproject.toml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install release tools and test dependencies
+        run: python -m pip install ".[test]" build twine wheel "setuptools>=77"
+      - name: Run regression suite
+        run: python -m pytest -q
+      - name: Build and verify distributions
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          python scripts/build_release.py dist/release
+          python -m twine check dist/release/*
+          python scripts/smoke_install.py dist/release
+          (cd dist/release && sha256sum *.whl *.tar.gz > SHA256SUMS.txt)
+      - name: Publish GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+rc[0-9]+$ ]]
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace published assets."
+            exit 0
+          fi
+          gh release create "$TAG" dist/release/* --target "$GITHUB_SHA" --prerelease --title "SQLCountercase $VERSION" --notes "Tested GitHub prerelease. Verify SHA256SUMS.txt before installing. PyPI publication is separate; bounded searches do not establish equivalence."

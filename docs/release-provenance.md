@@ -22,3 +22,7 @@ digest in that version's release metadata; do not reuse the value above.
 A matching digest confirms the file matches the published bytes. It is not
 a signature or proof of how or where the wheel was built. PyPI does not
 list a provenance attestation for the `0.1.0rc2` wheel.
+
+## Release candidate 3
+
+The GitHub release workflow tests the candidate, builds a wheel and source distribution, runs a clean-wheel smoke test and publishes SHA-256 sums alongside the prerelease. Verify the candidate digest against that release's SHA256SUMS.txt; rc2 digests do not apply. This workflow does not publish to PyPI. A trusted or authorized publisher can subsequently publish the exact verified distribution files.
