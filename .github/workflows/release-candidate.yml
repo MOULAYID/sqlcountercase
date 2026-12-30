@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths: [pyproject.toml]
   workflow_dispatch:
+    inputs:
+      publish_to_pypi:
+        description: Upload verified release files to PyPI (false = verification only)
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
@@ -12,6 +17,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -21,6 +28,14 @@ jobs:
           python-version: "3.12"
       - name: Install release tools and test dependencies
         run: python -m pip install ".[test]" build twine wheel "setuptools>=77"
+      - name: Read and validate release version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+rc[0-9]+$ ]]
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Run regression suite
         run: python -m pytest -q
       - name: Build and verify distributions
@@ -46,3 +61,111 @@ jobs:
             exit 0
           fi
           gh release create "$TAG" dist/release/* --target "$GITHUB_SHA" --prerelease --title "SQLCountercase $VERSION" --notes "Tested GitHub prerelease. Verify SHA256SUMS.txt before installing. PyPI publication is separate; bounded searches do not establish equivalence."
+
+  verify-pypi-files:
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      already_published: ${{ steps.verify.outputs.already_published }}
+    steps:
+      - name: Download exact previously tested GitHub release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.release.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          gh api "repos/$GH_REPO/releases/tags/v$VERSION" > release.json
+          gh release download "v$VERSION" --pattern "sqlcountercase-$VERSION-py3-none-any.whl" --pattern "sqlcountercase-$VERSION.tar.gz" --pattern SHA256SUMS.txt --dir dist
+      - name: Validate release asset hashes and check PyPI
+        id: verify
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.request import urlopen
+
+          version = os.environ["VERSION"]
+          expected_names = {
+              f"sqlcountercase-{version}-py3-none-any.whl",
+              f"sqlcountercase-{version}.tar.gz",
+          }
+
+          release = json.loads(Path("release.json").read_text())
+          if release["tag_name"] != f"v{version}" or release["draft"]:
+              raise SystemExit("Release tag mismatch or release is still a draft.")
+          files = {path.name for path in Path("dist").iterdir()}
+          if files != expected_names | {"SHA256SUMS.txt"}:
+              raise SystemExit(f"Unexpected distribution files: {files}")
+
+          hashes = {}
+          manifest = {}
+          for line in Path("dist/SHA256SUMS.txt").read_text().splitlines():
+              digest, name = line.split(maxsplit=1)
+              manifest[name.strip().lstrip("*")] = digest
+          if set(manifest) != expected_names:
+              raise SystemExit("Checksum manifest does not describe exactly the expected files.")
+          assets = {asset["name"]: asset for asset in release["assets"]}
+          for name in sorted(expected_names):
+              digest = hashlib.sha256((Path("dist") / name).read_bytes()).hexdigest()
+              if manifest[name] != digest or assets[name].get("digest") != f"sha256:{digest}":
+                  raise SystemExit(f"Release checksum mismatch: {name}")
+              hashes[name] = digest
+              print(f"Verified {name}: {digest}")
+
+          try:
+              with urlopen(f"https://pypi.org/pypi/sqlcountercase/{version}/json", timeout=30) as response:
+                  data = json.load(response)
+          except HTTPError as exc:
+              if exc.code != 404:
+                  raise
+              already_published = False
+          else:
+              remote = {entry["filename"]: entry["digests"]["sha256"] for entry in data["urls"]}
+              if remote != hashes or any(entry.get("yanked") for entry in data["urls"]):
+                  raise SystemExit("The version already exists on PyPI with different, incomplete, or yanked files. Investigate; refusing to overwrite.")
+              already_published = True
+              print("PyPI already contains these exact verified files.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"already_published={str(already_published).lower()}", file=out)
+          Path("dist/SHA256SUMS.txt").unlink()
+          PY
+      - name: Stage verified distributions for publishing
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verified-pypi-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-pypi:
+    needs: verify-pypi-files
+    if: needs.verify-pypi-files.outputs.already_published == 'false' && (github.event_name == 'push' || inputs.publish_to_pypi)
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/sqlcountercase/
+    permissions:
+      id-token: write
+      contents: read
+    concurrency:
+      group: sqlcountercase-pypi
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: verified-pypi-distributions
+          path: dist/
+      - name: Upload to PyPI using Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e # v1.13.0
