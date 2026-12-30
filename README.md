@@ -17,11 +17,11 @@ and requires no account.
 
 ## Find and replay a SQL regression
 
-Use Python 3.11 or later. The repository targets rc3. Use the existing rc2 PyPI quickstart below, or the [GitHub rc3 prerelease](https://github.com/MOULAYID/sqlcountercase/releases/tag/v0.1.0rc3) once its gated build completes. PyPI publication is separate. Download the matching demo schema into your working directory.
+Use Python 3.11 or later. The tested [GitHub rc3 prerelease](https://github.com/MOULAYID/sqlcountercase/releases/tag/v0.1.0rc3) provides wheel, source archive and SHA-256 checksums. PyPI publication is separate; its earlier rc2 quickstart remains available. Download the matching rc3 demo schema into your working directory.
 
 ```sh
-python -m pip install sqlcountercase==0.1.0rc2
-curl -fsSLo count_null.schema.json https://raw.githubusercontent.com/MOULAYID/sqlcountercase/v0.1.0rc2/examples/count_null.schema.json
+python -m pip install https://github.com/MOULAYID/sqlcountercase/releases/download/v0.1.0rc3/sqlcountercase-0.1.0rc3-py3-none-any.whl
+curl -fsSLo count_null.schema.json https://raw.githubusercontent.com/MOULAYID/sqlcountercase/v0.1.0rc3/examples/count_null.schema.json
 sqlcountercase compare --schema count_null.schema.json --left "SELECT COUNT(*) FROM observations" --right "SELECT COUNT(value) FROM observations" --witness-out count-null.witness.json
 sqlcountercase replay count-null.witness.json
 ```

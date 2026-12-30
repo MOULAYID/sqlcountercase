@@ -26,3 +26,5 @@ list a provenance attestation for the `0.1.0rc2` wheel.
 ## Release candidate 3
 
 The GitHub release workflow tests the candidate, builds a wheel and source distribution, runs a clean-wheel smoke test and publishes SHA-256 sums alongside the prerelease. Verify the candidate digest against that release's SHA256SUMS.txt; rc2 digests do not apply. This workflow does not publish to PyPI. A trusted or authorized publisher can subsequently publish the exact verified distribution files.
+
+Published rc3 wheel SHA-256: `e1b859d6be7ace8a6053ec7880bb5e6ea3b39d2b9a8f644b50a7bf5b6efdd032`. [GitHub release assets](https://github.com/MOULAYID/sqlcountercase/releases/tag/v0.1.0rc3). Release workflow passed 630 tests, skipped 13, built both distributions and executed the clean-wheel smoke check. This describes the GitHub release build; no rc3 PyPI upload is asserted.
